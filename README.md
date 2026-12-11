@@ -10,7 +10,7 @@ Applikationen är en statisk webbplats utan byggsteg eller API-nycklar. Starta e
 python3 -m http.server 8000
 ```
 
-Öppna sedan `http://localhost:8000`. En internetanslutning används bara för de valfria Google Fonts; systemtypsnitt används annars. Dra i kartan eller modellen för att rotera och använd scrollhjulet eller knapparna för zoom. Klicka på en byggnad eller ett rum; rum kan också väljas med knapparna bredvid modellen.
+Öppna sedan `http://localhost:8000`. 3D-kartan använder ArcGIS JavaScript SDK, OpenStreetMap och ArcGIS höjddata och kräver internetanslutning. Google Fonts används om tillgängligt; systemtypsnitt används annars. Dra i kartan eller modellen för att rotera och använd scrollhjulet eller knapparna för zoom. Klicka på en byggnad eller ett rum; rum kan också väljas med knapparna bredvid modellen.
 
 ## Publicera med GitHub Pages
 
@@ -24,6 +24,7 @@ Publicering är inte aktiverad automatiskt. Ingen autentisering eller backend be
 
 - `index.html`: sidans grundstruktur och dokumentdialog.
 - `style.css`: gränssnitt och responsiv layout.
+- `gis.js` och `data/`: 3D-karta och byggnadsgeometrier från web-gis.
 - `app.js`: fiktiva rums- och dokumentdata, vyer, navigation och den förenklade Canvas-baserade 3D-visualiseringen.
 
-Datastrukturen är avsiktligt enkel och kan senare ersättas med ett separat datalager/API för exempelvis dokumentlagring, RDF/kunskapsgraf eller verifierad extraktion. Modellen är en schematisk visualisering och inte en IFC- eller BIM-modell. Kartan är illustrativ och använder inga faktiska GIS-data eller koordinater.
+Datastrukturen är avsiktligt enkel och kan senare ersättas med ett separat datalager/API för exempelvis dokumentlagring, RDF/kunskapsgraf eller verifierad extraktion. Modellen är en schematisk visualisering och inte en IFC- eller BIM-modell. Kartan återanvänder ArcGIS SceneView och Öxnehaga-byggnadsgeometrier från användarens web-gis-projekt. Val av en verklig byggnadsgeometri öppnar endast ett fiktivt exempel; ingen faktisk koppling finns mellan kartans byggnad och Solgläntans rum eller dokument.
