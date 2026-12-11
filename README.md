@@ -1,0 +1,29 @@
+# FIMA – Facility Information Management Assistant
+
+En klickbar forskningsprototyp för att utforska hur befintlig byggnadsinformation kan göras tillgänglig: fastighetskarta → byggnad → rum → dokument. All information, alla dokumentnamn och filplatser är fiktiva. Dokumentförhandsvisningen visar exempelmetadata, inte en ansluten originalfil. Ingen AI-tolkning utförs.
+
+## Starta lokalt
+
+Applikationen är en statisk webbplats utan byggsteg eller API-nycklar. Starta en lokal webbserver från projektmappen:
+
+```sh
+python3 -m http.server 8000
+```
+
+Öppna sedan `http://localhost:8000`. En internetanslutning används bara för de valfria Google Fonts; systemtypsnitt används annars. Dra i kartan eller modellen för att rotera och använd scrollhjulet eller knapparna för zoom. Klicka på en byggnad eller ett rum; rum kan också väljas med knapparna bredvid modellen.
+
+## Publicera med GitHub Pages
+
+1. Pusha utvecklingsgrenen och granska ändringarna innan de slås samman med önskad publiceringsgren.
+2. Öppna repositoryts **Settings → Pages**, välj **Deploy from a branch** och välj grenen och mappen `/ (root)`.
+3. Öppna adressen som GitHub Pages visar. Relativa resurssökvägar och hashbaserad navigering fungerar även under repositoryts undermapp.
+
+Publicering är inte aktiverad automatiskt. Ingen autentisering eller backend behövs.
+
+## Struktur och framtida integration
+
+- `index.html`: sidans grundstruktur och dokumentdialog.
+- `style.css`: gränssnitt och responsiv layout.
+- `app.js`: fiktiva rums- och dokumentdata, vyer, navigation och den förenklade Canvas-baserade 3D-visualiseringen.
+
+Datastrukturen är avsiktligt enkel och kan senare ersättas med ett separat datalager/API för exempelvis dokumentlagring, RDF/kunskapsgraf eller verifierad extraktion. Modellen är en schematisk visualisering och inte en IFC- eller BIM-modell. Kartan är illustrativ och använder inga faktiska GIS-data eller koordinater.
