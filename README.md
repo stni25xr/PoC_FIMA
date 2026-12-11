@@ -1,6 +1,6 @@
 # FIMA – Facility Information Management Assistant
 
-En klickbar forskningsprototyp för att utforska hur befintlig byggnadsinformation kan göras tillgänglig: fastighetskarta → byggnad → rum → dokument. All information, kontaktuppgifter, alla dokumentnamn och filplatser är fiktiva. Fliken Sök & team söker bland exempeldata och länkar till Microsoft Teams. Ingen mottagare förväljs eftersom kontaktuppgifterna är fiktiva. Dokumentförhandsvisningen visar exempelmetadata, inte en ansluten originalfil. Ingen AI-tolkning utförs.
+En klickbar forskningsprototyp för att utforska hur befintlig byggnadsinformation kan göras tillgänglig: fastighetskarta → byggnad → rum → dokument. All information, kontaktuppgifter, alla dokumentnamn och filplatser är fiktiva. Fliken Sök & team visar en fiktiv Teams-liknande exempelkonversation; exempelmeddelanden skickas inte och finns endast kvar under besöket. Länken Öppna Teams öppnar Microsoft Teams separat utan förvald mottagare. Dokumentförhandsvisningen visar exempelmetadata, inte en ansluten originalfil. Ingen AI-tolkning utförs.
 
 ## Starta lokalt
 
