@@ -15,7 +15,7 @@ export function createGIS(container,{onSelect}){
   const footprints=new GeoJSONLayer({url:'./data/Main_byggnad.geojson',outFields:['*'],popupEnabled:false,elevationInfo:{mode:'on-the-ground'},renderer:{type:'simple',symbol:{type:'polygon-3d',symbolLayers:[{type:'extrude',size:5,material:{color:[148,163,184,0.8]},edges:{type:'solid',color:[255,255,255,0.6],size:0.5}}]}}});
   const boundary=new GeoJSONLayer({url:'./data/Oxnehaga-Area.geojson',popupEnabled:false,renderer:{type:'simple',symbol:{type:'simple-fill',color:[0,0,0,0],outline:{color:[251,146,60],width:2}}}});
   const map=new Map({basemap:'osm',ground:'world-elevation',layers:[footprints,boundary]});
-  view=new SceneView({container:container.querySelector('.gis-view'),map,camera:{position:{latitude:57.77328,longitude:14.26315,z:5000},tilt:0},popupEnabled:false});
+  view=new SceneView({container:container.querySelector('.gis-view'),map,camera:{position:{latitude:57.7688,longitude:14.26315,z:1600},tilt:40},popupEnabled:false});
   view.highlightOptions={color:'#58b47c',haloOpacity:.9,fillOpacity:.35};
   await view.when();if(disposed){view.destroy();return}status.hidden=true;
   const layerView=await view.whenLayerView(footprints);if(disposed)return;
