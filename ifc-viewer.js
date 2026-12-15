@@ -48,7 +48,7 @@ export function husViewer(main,initialRoom,graph,showDoc){
     </aside>
     <section class="view-window" aria-label="IFC-modell">
       <div class="view-bar"><div class="view-label">${icon('cube',18)} <strong>Hus H</strong> · Plan 1</div>
-      <div class="view-mode"><button aria-pressed="true" data-mode="3d">3D</button><button aria-pressed="false" data-mode="2d">2D</button><button class="ifc-sheet" title="Visa ritningsuppgifter A306-13">${icon('map',16)} Ritningsinfo</button></div></div>
+      <div class="view-mode"><button aria-pressed="true" data-mode="3d">3D</button><button aria-pressed="false" data-mode="2d">2D</button><button class="ifc-sheet" title="Öppna planritning A306-13">${icon('map',16)} Ritning</button></div></div>
       <canvas id="ifc-canvas" aria-label="Modell av Hus H. Välj ett rum i modellen eller i rumslistan."></canvas>
       <div class="ifc-tip" hidden></div>
       <div class="zoom-tools">${[['plus','Zooma in'],['minus','Zooma ut'],['center','Centrera modellen']].map(([id,label])=>`<button title="${label}" aria-label="${label}" data-zoom="${id}">${icon(id)}</button>`).join('')}</div>

@@ -2,7 +2,7 @@ import {createGIS,icon} from './gis.js';
 import {readGraph} from './linked.js';
 import {archiveView, roomDocuments} from './archive.js';
 import {showSpec} from './knowledge.js';
-
+import {showSheet} from './sheet.js';
 import {husViewer} from './ifc-viewer.js';
 import {explore} from './explore.js';
 const {graph,rooms,catalogRooms,levels,documents}=await readGraph().catch(error=>{
@@ -32,9 +32,9 @@ function searchView(){
 function showDoc(d){
  const modal=document.querySelector('#preview'),pdf=d.format==='PDF';
  document.querySelector('#preview-title').textContent=d.name;
- modal.classList.remove('sheet');
+ modal.classList.toggle('sheet',!!d.preview);
  if(d.fictional)return showSpec(modal,d,catalogRooms);
-
+ if(d.preview)return showSheet(modal,d,d.showFloor||d.selectedRoom?.startsWith('ifc-'));
  const content=document.querySelector('#preview-content');
  content.replaceChildren();
  function add(tag,cls,value){
@@ -49,11 +49,6 @@ function showDoc(d){
   'demo:maintenance':'Vardagsrum 1.02 används för gemensam vistelse. Material för golv och väggar saknas i beskrivningen.',
   'demo:vent':'Sovrum 1.01 · Tilluft och frånluft. Öppna DXF-filen i ett CAD-program för att se ritningen.'
  };
- if(d.preview||d['@id']==='https://example.org/fima/jpet/7.1'){
-  add('p','paper summary-text',[d.drawingType,d.projectTitle,d.number,d.scaleA1?'A1 '+d.scaleA1:'',d.authorOrg].filter(Boolean).join(' · '));
-  add('p','meta','Endast metadata. Originalhandlingen ingår inte i den offentliga demon.');
-  modal.showModal();return;
- }
  if(pdf){
   const frame=add('iframe','pdf-frame','');frame.title='Förhandsvisning av '+d.name;frame.src=d.file+'#view=FitH';
  }else if(extract[d['@id']]){
@@ -75,5 +70,5 @@ function showDoc(d){
 document.querySelector('#preview').onclose=()=>document.querySelector('#preview-content').replaceChildren();
 document.querySelector('#close-preview').onclick=()=>document.querySelector('#preview').close();
 document.querySelectorAll('[data-icon]').forEach(a=>a.insertAdjacentHTML('afterbegin',icon(a.dataset.icon,19)));
-if(!location.hash)history.replaceState(null,'','#byggnad');
+if(!location.hash)history.replaceState(null,'','#karta');
 window.addEventListener('hashchange',route);route();

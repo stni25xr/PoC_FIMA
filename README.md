@@ -1,6 +1,6 @@
 # FIMA – Fastighetsinformation
 
-Klickbar svensk prototyp för förvaltare. Hus H är startsidan. Via Fastigheter öppnas kartan vid Öxnebacka äldreboende i Öxnehaga, Jönköping.
+Klickbar svensk prototyp för förvaltare. Startsidan visar 3D-kartan med Öxnebacka äldreboende i Öxnehaga, Jönköping. Välj **Öppna 3D-modell** för att utforska Hus H som separat IFC-exempel.
 
 ## Starta
 
@@ -43,9 +43,13 @@ Sök med flera ord i valfri ordning och kombinera med projekt, rum, disciplin oc
 
 Kör `node --test scripts/*.mjs` med Node 24 för att testa sökning, sortering och sidindelning med 1 000 tillfälliga dokument. Testet lägger inte till filer i arkivet.
 
-## Offentlig version
+## Ritningsunderlag för Hus H
 
-Originalhandlingarna för Lerhagen II och JPET är utelämnade. De 13 ritningarna och JPET visas som metadata. Klicka på **Ritningsinfo** för att läsa uppgifter om A306-13. De fiktiva beskrivningarna ingår som PDF. Använd befintlig JSON-LD för demovyn. Skripten demo.py och lerhagen.py kräver även originalunderlag och används enbart i den fullständiga versionen.
+Öppna **Byggnad → Ritning** för att läsa A306-13 med Plan 1 i fokus. Byt mellan de två planutsnitten och hela bladet. Zooma med mushjulet eller knapparna och dra för att panorera. **Öppna PDF** visar originalet. Plan 2 finns på ritningarna. IFC-utkastet innehåller enbart Plan 1.
+
+**Dokument och Ritningar (13)** öppnar `#ritningar/hus-h` med projekt Hus H, filtyp PDF och sökordet Relationshandling. Modellen refererar med dc:references till 13 relationshandlingar från Lerhagen II, fem från arkitekt och åtta från konstruktör. A303-06 och A306-13 visas också för varje rum via Plan 1. Det anger gemensamt plan och innebär ingen verifierad koppling mellan ritningsobjekt och enskilda IFC-objekt. Flera handlingar gäller hela projektet.
+
+Uppgifter om innehåll, ritningsnummer, skala och datum kommer från ritningshuvudena. K-handlingarnas datum 060404 har tolkats som 2006-04-04. K33-04-009G.pdf har ritningsnummer K33-04-009 och tomt revisionsfält. Filnamnen är oförändrade. Sökning gäller metadata. Förhandsvisningarna är automatiskt orienterade bilder av bladen. Kör `python3 scripts/lerhagen.py` med PyMuPDF och Pillow för att återskapa dem och uppdatera referenserna från originalen i data/lerhagen.
 
 ## Kunskapsgraf för Hus H
 

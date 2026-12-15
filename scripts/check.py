@@ -44,7 +44,7 @@ originals=list((root/'data/ritningar').glob('*.pdf'))
 assert len(originals)==3
 from hashlib import sha256
 jpet=root/nodes['https://example.org/fima/jpet/7.1']['file']
-assert not jpet.exists()
+assert sha256(jpet.read_bytes()).hexdigest()=='d7ad0f6137eea5d461404d610ef9b8c53f575cb1750ed8d6f8fe6aee8340c637'
 assert (root/'data/demo/Planritning-02.pdf').read_bytes().startswith(b'%PDF')
 for file in [*originals,root/'data/demo/Planritning.pdf']:
     assert file.read_bytes().startswith(b'%PDF')
@@ -54,5 +54,8 @@ assert len(set(refs))==13
 for ref in refs:
     doc=nodes[ref]
     pdf=root/doc['file']
-    assert not pdf.exists() and not (root/doc['preview']).exists()
-print('13 metadata records verified. No original sheets or JPET attachment included.')
+    assert pdf.name==doc['name'] and pdf.read_bytes().startswith(b'%PDF')
+    assert sha256(pdf.read_bytes()).hexdigest()==doc['sha256']
+    preview=(root/doc['preview']).read_bytes()
+    assert preview.startswith(b'\x89PNG') and int.from_bytes(preview[16:20],'big')>int.from_bytes(preview[20:24],'big')
+print('13 Lerhagen reference PDFs and upright previews verified')
