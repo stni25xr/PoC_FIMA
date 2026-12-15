@@ -1,8 +1,8 @@
-import {createGIS,icon} from './gis.js';
+import {createGIS,icon} from './gis.js?v=ac35f4e';
 import {readGraph} from './linked.js';
 import {archiveView, roomDocuments} from './archive.js';
-import {showSpec} from './knowledge.js';
-import {showSheet} from './sheet.js';
+import {showSpec} from './knowledge.js?v=ac35f4e';
+import {showSheet} from './sheet.js?v=ac35f4e';
 import {husViewer} from './ifc-viewer.js';
 import {explore} from './explore.js';
 const {graph,rooms,catalogRooms,levels,documents}=await readGraph().catch(error=>{
