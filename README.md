@@ -10,15 +10,15 @@ Kör `python3 -m http.server 8000` i projektmappen. Öppna [FIMA](http://localho
 
 1. Öppna **Fastigheter**. Sök på ett namn eller ID, exempelvis 173. Klicka på en byggnad för att välja den. Dra för att panorera. Använd skrollhjulet för att zooma och skift + dra för att rotera.
 2. Öppna **Byggnad** eller välj **Öppna 3D-modell** från kartan. Välj Plan 1 eller Plan 2 i Hus H. Klicka på en box för att läsa rummets IFC-egenskaper. Klicka på en sida för att se längd, höjd och area. Välj **Isolera rum**, dra för att rotera och välj en annan sida. Växla mellan 2D och 3D. Välj **Till rumslistan** eller tryck Esc.
-3. Välj **Visa rumsurval i arkivet**. Öppna IFC-raden och gå tillbaka till samma rum med **Öppna i Utforska byggnaden**. För att prova exempel med andra dokumenttyper, öppna **Solgläntan · demo** från rumslistan och välj plan och rum.
+3. Välj **Visa rumsurval i arkivet**. Öppna IFC-raden och gå tillbaka till samma rum med **Öppna i Utforska byggnaden**.
 4. Välj **Dokument och Ritningar** och sök på Kolla för att granska de tre separata relationshandlingarna.
-5. Öppna **Byggbeskrivning** i Solgläntans byggnadsvy eller sök på JPET i arkivet. Exempelfilen är dokument 7.1, administrativa föreskrifter för BIM-konsultation i projekt TC26_00X. Den är skild från rumsuppgifterna för Solgläntan.
+5. Sök på JPET i arkivet. Exempelfilen är dokument 7.1, administrativa föreskrifter för BIM-konsultation i projekt TC26_00X. Den saknar koppling till Hus H.
 6. Välj **Guide** i sidhuvudet. Spelaren visar 21 avsnitt från [NCC Field](https://guides.ncc.com/5634.guide). Filmerna spelas från den externa källan och kräver internet. FIMA är en fristående prototyp.
 
 ## Källor och avgränsning
 
 - Öxnehagas 1 693 byggnadspolygoner, lokala objekt-ID:n, höjder och areor kommer från projektets Main_byggnad.geojson. Markarean avser polygonens yta. Den lokala kartans vägar och träd är skisser inom ett utsnitt kring Öxnebacka. Använd inte vyn för mätning eller vägvisning.
-- Alla kartval öppnar samma demonstration. Ingen verifierad rumskoppling till kartan finns. Solgläntans rum och dokument är fiktiva. Hus H är ett separat exempel från IFC-filen.
+- Alla kartval öppnar samma demonstration. Ingen verifierad rumskoppling till kartan finns. Hus H är ett separat exempel från IFC-filen.
 - Ritningsarkivets tre befintliga PDF-filer hör till Kolla Parkstad 3:71, hus 1. Uppgifter från deras ritningshuvuden är inlagda manuellt. Filerna saknar koppling till exempelrummen.
 - Sök & team visar förvaltare och konversation för den fiktiva byggnaden. Meddelanden sparas endast under besöket. Inget skickas till Teams.
 - ArcGIS laddar externa karttjänster efter aktivt val. Ingen AI-tolkning, driftanslutning, SharePoint eller GraphDB används.
@@ -31,9 +31,9 @@ De 258 gränserna är IfcBuildingElementProxy med egna GlobalId. Av dessa är 20
 
 ## Utveckling
 
-Webbappen läser data/demo/rooms.jsonld som en lokal graf. BOT beskriver byggnad, våning och rum. Varje rum pekar med dc:source på sina dokument. linked.js följer dessa länkar. Sex kända luckor visas som saknade uppgifter. Dokumenten är framtagna från samma testdata som grafen och kan inte användas för att mäta kvaliteten på automatisk extraktion.
+Webbappen läser dokumentregistret i `data/demo/rooms.jsonld` och kunskapsgrafen i `data/hus-h/graph.jsonld`. Hus H är den enda byggnadsmodellen.
 
-Kör `python3 scripts/check.py` för kontroll av geometrier, relationer och dokument. För att återskapa enbart testmaterialet kan du köra `python3 scripts/demo.py` med reportlab, python-docx och openpyxl installerade. Det skriver över filerna i data/demo. Originalritningarna i data/ritningar lämnas orörda.
+Kör `python3 scripts/check.py` och `node --test scripts/*.mjs` för att kontrollera materialet. Återskapa dokumentregistret med `python3 scripts/demo.py`.
 
 ## Dokument och Ritningar
 

@@ -11,15 +11,11 @@ const {graph,documents,catalogRooms:rooms}=indexGraph(nodes,model);
 const rows=catalog(documents,rooms);
 const search=filters=>queryCatalog(rows,filters,'name',true,1);
 test('One row per shared document, with all source links',()=>{
-  assert.equal(rows.length,28);
+  assert.equal(rows.length,23);
   assert.equal(search({format:'IFC',text:'hus h'}).items[0].name,'FIMA_Hus_H.ifc');
-  assert.equal(rows.find(r=>r.name==='Planritning.pdf').roomIds.length,3);
+  assert.equal(Object.keys(rooms).length,34);
   assert.equal(search({room:'unlinked'}).total,15);
-  assert.equal(search({format:'Word',room:'living'}).total,1);
-  assert.equal(search({format:'Excel',room:'staff'}).total,1);
-  assert.equal(search({room:'bedroom',discipline:'Ventilation'}).items[0].name,'Ventilation.dxf');
-  assert.equal(search({text:'rumSforteckning 1.03'}).total,1);
-  assert.equal(search({text:'Kolla 2021 arkitektur',room:'staff'}).total,0);
+  assert.equal(search({text:'Solgläntan'}).total,0);
   assert.equal(search({text:'soder',project:'Kolla Parkstad 3:71',format:'PDF'}).total,1);
 });
 test('1,000 additional graph documents, sorting and pagination',()=>{
@@ -27,14 +23,17 @@ test('1,000 additional graph documents, sorting and pagination',()=>{
   for(let n=1;n<=1000;n++){
     const id='demo:batch'+n;
     data.push({...rows[0],'@id':id,name:'Test-'+n+'.pdf',project:'Test',format:'PDF',discipline:n%2?'Bygg':'El'});
-    if(n%4===0)data.find(d=>d['@id']==='demo:staff').source.push(id);
   }
   const graph=indexGraph(data,model);
+  const sample='ifc-'+model.spaces[0].guid;
+  for(const doc of graph.documents){
+    if(doc.project==='Test'&&Number(doc.name.slice(5,-4))%4===0)doc.roomIds.push(sample);
+  }
   const large=catalog(graph.documents,graph.catalogRooms);
   const q=(filter,page=1)=>queryCatalog(large,filter,'name',true,page);
   assert.equal(q({}).pages,21);
-  assert.equal(q({},21).items.length,28);
-  const filters={project:'Test',format:'PDF',room:'staff',discipline:'El',text:'test-'};
+  assert.equal(q({},21).items.length,23);
+  const filters={project:'Test',format:'PDF',room:sample,discipline:'El',text:'test-'};
   assert.equal(q(filters).total,250);
   assert.equal(q(filters).items.length,50);
   assert.equal(q(filters,5).items.at(-1).name,'Test-1000.pdf');
@@ -42,12 +41,9 @@ test('1,000 additional graph documents, sorting and pagination',()=>{
 });
 
 test('Floor selection limits room documents and separates the JPET example',()=>{
-  const {levels}=indexGraph(nodes);
-  assert.deepEqual(levels.map(l=>l.name),['Plan 1','Plan 2']);
-  assert.equal(search({room:'suite',format:'PDF'}).items[0].name,'Planritning-02.pdf');
-  assert.equal(search({text:'Plan 2',format:'PDF',project:'Solgläntan (demo)'}).total,1);
+  assert.deepEqual(model.floors.map(f=>f.spaces.length),[16,18]);
   assert.equal(search({text:'byggbeskrivning JPET'}).items[0].pages,15);
-  assert.equal(search({room:'suite',text:'JPET'}).total,0);
+  assert.equal(search({room:'ifc-'+model.spaces[0].guid,text:'JPET'}).total,0);
 });
 
 test('Hus H rooms have an IFC source and two floor plan references',()=>{
@@ -71,7 +67,7 @@ test('Lerhagen references, title block fields, scopes and search filters',()=>{
   assert.equal(search({...pdf,text:'Relationshandling plan 2'}).total,3);
   assert.equal(search({...pdf,text:'fonsterdorrar'}).items[0].number,'A 355:11');
   assert.equal(search({...pdf,text:'pelarelevationer'}).items[0].revision,undefined);
-  assert.equal(search({...pdf,room:'bedroom'}).total,0);
+  assert.equal(search({...pdf,room:'unlinked'}).total,11);
 });
 
 test('Hus H resolves room, component, side and building pages through JSON-LD',()=>{

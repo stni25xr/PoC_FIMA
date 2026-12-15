@@ -21,7 +21,6 @@ function tree(model){
       <a href="./data/ifc/FIMA_Rum.csv" download>Rum · CSV</a>
       <a href="./data/ifc/FIMA_Vaggytor.csv" download>Väggytor · CSV</a>
       <a href="#ritningar">${icon('files',17)} Dokument och Ritningar</a>
-      <a href="#byggnad/demo">${icon('house',17)} Solgläntan · demo</a>
     </div>`;
 }
 function inspector({object:o,side,component},isolate,graph){
