@@ -216,3 +216,10 @@
 .spec-body>div{display:grid;grid-template-columns:30% 1fr;gap:10px;border-bottom:1px solid #e4ece9;padding:12px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .spec-body{margin-bottom:20px}
 .kg-warning{background:#fff3d8;color:#694709;padding:8px 10px;font-size:12px;line-height:1.55;border-radius:6px;margin:6px 0}
+#floor-picker{display:flex;gap:5px;margin:12px 0}
+#floor-picker a{flex:1;background:#eef4f3;color:#144b43;border-radius:7px;padding:10px 6px;font-weight:650;text-align:center;text-decoration:none}
+#floor-picker small{font-weight:400;margin-left:4px}
+#floor-picker [aria-current=page]{background:#087567;color:white}
+.surface-select{display:block;font-size:12px;font-weight:600;margin:10px 0}
+.surface-select select{display:block;margin-top:5px;width:100%;padding:8px;border:1px solid #b1d1c9;border-radius:7px;background:white;color:#16594f}
+.ifc-face small{overflow-wrap:anywhere}

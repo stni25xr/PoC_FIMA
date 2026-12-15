@@ -6,7 +6,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 <https://example.org/fima/terms/> a owl:Ontology ; rdfs:label "FIMA för Hus H"@sv .
-fima:RoomBoundary a owl:Class ; rdfs:label "Beräknad rumsgräns"@sv .
+fima:RoomBoundary a owl:Class ; rdfs:label "Rumsgräns i IFC"@sv .
 fima:Sheet a owl:Class ; rdfs:label "Beskrivningsblad"@sv .
 fima:Component a owl:Class ; rdfs:subClassOf bot:Element ; rdfs:label "Rumskomponent"@sv .
 fima:hasBoundary a owl:ObjectProperty ; rdfs:domain bot:Space ; rdfs:range fima:RoomBoundary .
@@ -18,3 +18,6 @@ fima:AirFlow a owl:Class ; rdfs:label "Luftflöde"@sv .
 fima:airFlow a owl:ObjectProperty ; rdfs:domain bot:Space ; rdfs:range fima:AirFlow .
 fima:section a owl:DatatypeProperty ; rdfs:label "Källavsnitt"@sv .
 fima:roomType a owl:DatatypeProperty ; rdfs:label "Typrums-ID"@sv .
+fima:virtual a owl:DatatypeProperty ; rdfs:domain fima:RoomBoundary ; rdfs:range xsd:boolean .
+fima:provisionalType a owl:DatatypeProperty ; rdfs:domain bot:Space ; rdfs:range xsd:boolean .
+fima:globalId a owl:DatatypeProperty ; rdfs:label "IFC GlobalId"@sv .

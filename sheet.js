@@ -23,7 +23,7 @@ export function showSheet(modal,doc,initialPlan){
   $('.sheet-details').textContent=[doc.projectTitle,doc.propertyName,doc.authorOrg,'Nr '+doc.number,'A1 '+doc.scaleA1,'A3 '+doc.scaleA3,'Uppdrag '+doc.jobNumber,'Referens för Hus H'].join(' · ');
   $('a').href=doc.file;
   const frame=$('.sheet-area'),img=$('img'),buttons=[...area.querySelectorAll('.sheet-views button')];
-  let view=plans&&initialPlan?1:0,scale=1,x=0,y=0,drag=null;
+  let view=plans&&initialPlan?(initialPlan==='Plan 2'?2:1):0,scale=1,x=0,y=0,drag=null;
   function box(){return view?plans[view-1]:[0,0,1,1]}
   function minimum(){
     const [,,w,h]=box();

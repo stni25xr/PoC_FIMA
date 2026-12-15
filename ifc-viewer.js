@@ -13,41 +13,44 @@ function tree(model){
     ${model.zones.map((zone,i)=>`<details class="ifc-group" ${i===0?'open':''}>
       <summary><i></i>${esc(zone.code)}<span>${esc(zone.label)}</span></summary>
       <button data-object="${zone.id}" class="ifc-apt">Visa lägenhetens egenskaper</button>
-      ${zone.spaces.map(o=>`<button data-object="${o.id}"><b>${esc(o.code.slice(-3))}</b>${esc(o.label)}<small>${unit(o.props['gross floor area'],'m²')}</small></button>`).join('')}
+      ${zone.spaces.map(o=>`<button data-object="${o.id}"><b>${esc(o.code.slice(-3))}</b>${esc(o.label)}<small>${unit(o.props.GeometryArea_m2,'m²')}</small></button>`).join('')}
     </details>`).join('')}
     <div class="model-files">
       <a href="${ifcUrl}" download>${icon('cube',17)} Ladda ner IFC · Hus H</a>
+      <a href="./data/ifc/FIMA_Rum.csv" download>Rum · CSV</a>
+      <a href="./data/ifc/FIMA_Vaggytor.csv" download>Väggytor · CSV</a>
       <a href="#ritningar">${icon('files',17)} Dokument och Ritningar</a>
       <a href="#byggnad/demo">${icon('house',17)} Solgläntan · demo</a>
     </div>`;
 }
 function inspector({object:o,side,component},isolate,graph){
-  const summary=o.zone?[['Antal rum',o.spaces.length]]:[['Lägenhet',o.apartment],['Modellarea',unit(o.props['gross floor area'],'m²')],['Rumshöjd',unit(o.height,'m')]];
+  const summary=o.zone?[['Antal rum',o.spaces.length]]:[['Lägenhet',o.apartment],['Modellarea',unit(o.props.GeometryArea_m2,'m²')],['Rumshöjd',unit(o.height,'m')]];
   return `<button class="ifc-back">‹ &nbsp; Till rumslistan</button>
-    <div class="ifc-code">${esc(o.code)}</div><h2>${esc(o.label)}</h2>
+    <div class="ifc-code">${esc(o.floor)} · ${esc(o.code)}</div><h2>${esc(o.label)}</h2>
     <button class="ifc-focus">${icon(isolate?'layers':'center',17)} ${isolate?'Visa hela planet':o.zone?'Isolera lägenhet':'Isolera rum'}</button>
-    ${side?`<section class="ifc-face"><strong>Sidoyta ${side.index+1} · ${o.zone?'Zongräns':'Rumsgräns'}</strong>
+    ${side?`<section class="ifc-face"><strong>Sidoyta ${side.index+1} · ${o.zone?'Lägenhetsgräns':side.virtual?'Virtuell gräns':'Tolkad väggyta'}</strong>
       ${rows([['Längd',unit(side.length,'m')],['Höjd',unit(o.height,'m')],['Yta',unit(side.area,'m²')]])}
-      <small>Beräknat från boxen. IFC-filen saknar separata väggobjekt.</small></section>`:''}
+      <small>${side.guid?`${esc(side.code)} · IfcBuildingElementProxy<br>GlobalId <b>${esc(side.guid)}</b>`:'Beräknad från lägenhetens profil.'}</small></section>`:''}
+    ${!o.zone?`<label class="surface-select">Välj rumsgräns<select id="choose-side"><option value="">Hela rummet</option>${o.surfaces.map(s=>`<option value="${s.index}" ${side===s?'selected':''}>${s.code.slice(-3)} · ${s.virtual?'Virtuell':'Väggyta'} · ${unit(s.area,'m²')}</option>`).join('')}</select></label>`:''}
     ${graphPanel(graph,o,side,component)}
     <h3>Objektdata</h3>
-    ${rows([...summary,['Ritningsarea',unit(o.props.DrawingArea_m2,'m²')],['IFC-klass',o.ifcClass],['STEP-ID',o.id],['GlobalId',o.guid]])}
+    ${rows([...summary,['Ritningsarea',unit(o.props.DeclaredArea_m2??o.props.DeclaredApartmentArea_m2,'m²')],['IFC-klass',o.ifcClass],['STEP-ID',o.id],['GlobalId',o.guid]])}
 
     <p class="ifc-caution">Preliminär geometri från rasterunderlag. Kontrollera måtten mot originalritningen.</p>
     <h3>IFC-egenskaper</h3>
     ${Object.entries(o.sets).map(([name,props])=>`<details class="ifc-set"><summary>${esc(name)}</summary>${rows(Object.entries(props))}</details>`).join('')}`;
 }
-export function husViewer(main,initialRoom,graph,showDoc){
+export function husViewer(main,params,graph,showDoc){
   const {refs,specs,model:source}=graph;
-  const plan=refs.find(d=>d.drawingType==='Planritning');
+  const plan=refs.find(d=>d.name==='A306-13.pdf');
   main.innerHTML=`<div class="model-work ifc-work">
     <aside class="navigator"><h1>Utforska byggnaden</h1>
       <a href="#ritningar/hus-h" class="ifc-refs">${icon('files',17)} Dokument och Ritningar <span>${refs.length}</span></a>
       <div id="kg-start"><a class="ifc-refs" href="#ritningar/beskrivningar">Fiktiva beskrivningar <span>${specs.length}</span></a></div>
-      <div id="ifc-tree">Läser IFC …</div><div id="ifc-info" hidden aria-live="polite"></div>
+      <nav id="floor-picker" aria-label="Välj plan"></nav><div id="ifc-tree">Läser IFC …</div><div id="ifc-info" hidden aria-live="polite"></div>
     </aside>
     <section class="view-window" aria-label="IFC-modell">
-      <div class="view-bar"><div class="view-label">${icon('cube',18)} <strong>Hus H</strong> · Plan 1</div>
+      <div class="view-bar"><div class="view-label">${icon('cube',18)} <strong>Hus H</strong> · <span id="current-floor"></span></div>
       <div class="view-mode"><button aria-pressed="true" data-mode="3d">3D</button><button aria-pressed="false" data-mode="2d">2D</button><button class="ifc-sheet" title="Öppna planritning A306-13">${icon('map',16)} Ritning</button></div></div>
       <canvas id="ifc-canvas" aria-label="Modell av Hus H. Välj ett rum i modellen eller i rumslistan."></canvas>
       <div class="ifc-tip" hidden></div>
@@ -57,7 +60,7 @@ export function husViewer(main,initialRoom,graph,showDoc){
   </div>`;
   const $=s=>main.querySelector(s),nav=$('.navigator'),list=$('#ifc-tree'),info=$('#ifc-info'),tip=$('.ifc-tip'),canvas=$('canvas');
   $('.ifc-sheet').hidden=!plan;
-  $('.ifc-sheet').onclick=()=>showDoc({...plan,showFloor:true});
+  $('.ifc-sheet').onclick=()=>showDoc({...plan,showFloor:$("#current-floor").textContent});
   let scene,disposed=false,selection=null,isolate=null,scroll=0;
   function pick(face){
     if(!selection&&face)scroll=nav.scrollTop;
@@ -70,12 +73,14 @@ export function husViewer(main,initialRoom,graph,showDoc){
     info.innerHTML=face?inspector(face,isolate,graph):'';
     nav.scrollTop=face?0:scroll;
     if(!face)return;
+    const selector=$('#choose-side');
+    if(selector)selector.onchange=()=>pick({object:face.object,side:face.object.surfaces[selector.value]});
     info.onclick=e=>{
       const btn=e.target.closest('button');
       if(!btn)return;
       if(btn.dataset.file){
         const d=[...refs,...specs,source].find(d=>d.name===btn.dataset.file);
-        showDoc({...d,selectedRoom:face.object.zone?null:'ifc-'+face.object.guid});
+        showDoc({...d,showFloor:face.object.floor,selectedRoom:face.object.zone?null:'ifc-'+face.object.guid});
       }
       if(btn.dataset.item)pick({object:face.object,component:btn.dataset.item===face.component?null:btn.dataset.item});
     };
@@ -95,11 +100,15 @@ export function husViewer(main,initialRoom,graph,showDoc){
   }
   function keyboard(e){if(e.key==='Escape'&&selection&&!document.querySelector('dialog[open]'))pick(null)}
   async function mount(){
-    const model=await loadHusH();
+    const house=await loadHusH();
+    const initial=house.spaces.find(s=>s.guid===params.get('room'));
+    const model=house.floors.find(f=>f.floor===(initial?.floor||'Plan '+params.get('plan')))||house.floors[0];
     if(disposed)return;
+    $('#current-floor').textContent=model.floor;
+    $('#floor-picker').innerHTML=house.floors.map(f=>`<a href="#byggnad?plan=${f.floor.split(' ')[1]}" aria-current="${f===model?'page':'false'}">${esc(f.floor)} <small>${f.spaces.length} rum</small></a>`).join('');
     list.innerHTML=tree(model);
     scene=createIfcScene(canvas,model,pick,hover);
-    const initial=model.spaces.find(s=>s.guid===initialRoom);
+
     if(initial)pick({object:initial});
     list.onclick=e=>{
       const id=e.target.closest('[data-object]')?.dataset.object;

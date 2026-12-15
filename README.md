@@ -9,7 +9,7 @@ Kör `python3 -m http.server 8000` i projektmappen. Öppna [FIMA](http://localho
 ## Prova
 
 1. Öppna **Fastigheter**. Sök på ett namn eller ID, exempelvis 173. Klicka på en byggnad för att välja den. Dra för att panorera. Använd skrollhjulet för att zooma och skift + dra för att rotera.
-2. Öppna **Byggnad** eller välj **Öppna 3D-modell** från kartan. Hus H öppnas på sitt enda plan. Klicka på en box för att läsa rummets IFC-egenskaper. Klicka på en sida för att se längd, höjd och area. Välj **Isolera rum**, dra för att rotera och välj en annan sida. Växla mellan 2D och 3D. Välj **Till rumslistan** eller tryck Esc.
+2. Öppna **Byggnad** eller välj **Öppna 3D-modell** från kartan. Välj Plan 1 eller Plan 2 i Hus H. Klicka på en box för att läsa rummets IFC-egenskaper. Klicka på en sida för att se längd, höjd och area. Välj **Isolera rum**, dra för att rotera och välj en annan sida. Växla mellan 2D och 3D. Välj **Till rumslistan** eller tryck Esc.
 3. Välj **Visa rumsurval i arkivet**. Öppna IFC-raden och gå tillbaka till samma rum med **Öppna i Utforska byggnaden**. För att prova exempel med andra dokumenttyper, öppna **Solgläntan · demo** från rumslistan och välj plan och rum.
 4. Välj **Dokument och Ritningar** och sök på Kolla för att granska de tre separata relationshandlingarna.
 5. Öppna **Byggbeskrivning** i Solgläntans byggnadsvy eller sök på JPET i arkivet. Exempelfilen är dokument 7.1, administrativa föreskrifter för BIM-konsultation i projekt TC26_00X. Den är skild från rumsuppgifterna för Solgläntan.
@@ -25,9 +25,9 @@ Kör `python3 -m http.server 8000` i projektmappen. Öppna [FIMA](http://localho
 
 ## Hus H
 
-Webbläsaren läser originalfilen data/ifc/Hus_H_Spatial_Draft.ifc. Läsaren stöder den här filens IFC4-profiler med vertikal extrudering, meter och identitetsplaceringar. Den läser objektreferenser från slutet av relationsposterna eftersom utkastet saknar ett fält i vissa relationer. Filen ändras inte. De 15 IfcSpace-objekten kopplas till tre IfcSpatialZone-objekt. Rumsfiltret bygger på GlobalId och referensen till IFC-filen när sidan laddas.
+Webbläsaren läser `data/ifc/FIMA_Hus_H.ifc`. Sex lägenheter (IfcSpace COMPLEX) innehåller 34 rum (IfcSpace ELEMENT). Plan 1 har 16 rum och plan 2 har 18. Planens nivåer är 0 och 2 920 mm. Välj ett plan i taget i 2D eller 3D. Rumsurvalet i arkivet använder IFC GlobalId.
 
-Modellen saknar IfcWall. Sidoytorna följer rumsprofilerna. Sidans bruttoarea är kantlängden gånger boxens höjd. Modellarea kommer från JKPK_Geometric och ritningsarea från DrawingArea_m2 när värdet finns. Geometrin är preliminär och behöver verifieras mot originalunderlag.
+De 258 gränserna är IfcBuildingElementProxy med egna GlobalId. Av dessa är 201 tolkade väggytor och 57 virtuella gränser eller öppningar. Välj även skymda ytor i rummets lista. Geometrin är preliminär. Modellarea kommer från GeometryArea_m2 och ritningsarea från DeclaredArea_m2 om den finns.
 
 ## Utveckling
 
@@ -45,9 +45,9 @@ Kör `node --test scripts/*.mjs` med Node 24 för att testa sökning, sortering 
 
 ## Ritningsunderlag för Hus H
 
-Öppna **Byggnad → Ritning** för att läsa A306-13 med Plan 1 i fokus. Byt mellan de två planutsnitten och hela bladet. Zooma med mushjulet eller knapparna och dra för att panorera. **Öppna PDF** visar originalet. Plan 2 finns på ritningarna. IFC-utkastet innehåller enbart Plan 1.
+Öppna **Byggnad → Ritning** för att läsa A306-13 med valt plan i fokus. Byt mellan de två planutsnitten och hela bladet. Zooma med mushjulet eller knapparna och dra för att panorera. **Öppna PDF** visar originalet.
 
-**Dokument och Ritningar (13)** öppnar `#ritningar/hus-h` med projekt Hus H, filtyp PDF och sökordet Relationshandling. Modellen refererar med dc:references till 13 relationshandlingar från Lerhagen II, fem från arkitekt och åtta från konstruktör. A303-06 och A306-13 visas också för varje rum via Plan 1. Det anger gemensamt plan och innebär ingen verifierad koppling mellan ritningsobjekt och enskilda IFC-objekt. Flera handlingar gäller hela projektet.
+**Dokument och Ritningar (13)** öppnar `#ritningar/hus-h` med projekt Hus H, filtyp PDF och sökordet Relationshandling. Modellen refererar med dc:references till 13 relationshandlingar från Lerhagen II, fem från arkitekt och åtta från konstruktör. A303-06 och A306-13 visas också för varje rum via respektive plan. Det anger gemensamt plan och innebär ingen verifierad koppling mellan ritningsobjekt och enskilda IFC-objekt. Flera handlingar gäller hela projektet.
 
 Uppgifter om innehåll, ritningsnummer, skala och datum kommer från ritningshuvudena. K-handlingarnas datum 060404 har tolkats som 2006-04-04. K33-04-009G.pdf har ritningsnummer K33-04-009 och tomt revisionsfält. Filnamnen är oförändrade. Sökning gäller metadata. Förhandsvisningarna är automatiskt orienterade bilder av bladen. Kör `python3 scripts/lerhagen.py` med PyMuPDF och Pillow för att återskapa dem och uppdatera referenserna från originalen i data/lerhagen.
 
@@ -55,6 +55,6 @@ Uppgifter om innehåll, ritningsnummer, skala och datum kommer från ritningshuv
 
 Välj ett rum, en sidoyta eller en fiktiv komponent i rumspanelen. Rummets fyra typrumsavsnitt, husets gemensamma byggbeskrivning, IFC-modellen och de två planritningarna ingår i rumsurvalet. Övriga elva referenser visas separat. Siffran 13 gäller hela samlingen originalritningar. Boxarnas fyllning har 70 procent opacitet.
 
-[Grafen](data/hus-h/graph.jsonld) använder BOT för byggnad, plan, zoner, rum och komponenter. [Ontologin](data/hus-h/ontology.ttl) definierar FIMA:s tillägg. Varje rum kopplas via IFC GlobalId till en resurs med sidreferenser. Komponenterna är fiktiva och har lokala ID:n. Väggtexterna gäller rummets ytskikt. Sidoytorna är härledda ur profilen och saknar egna IFC-väggobjekt.
+[Grafen](data/hus-h/graph.jsonld) använder BOT för byggnad, plan, zoner, rum och komponenter. [Ontologin](data/hus-h/ontology.ttl) definierar FIMA:s tillägg. Varje rum kopplas via IFC GlobalId till en resurs med sidreferenser. Komponenterna är fiktiva och har lokala ID:n. Väggtexterna gäller rummets ytskikt. Varje sidoyta har ett eget GlobalId i IFC-filen.
 
-Kör `python3 scripts/hus.py` med Node 24 och PyMuPDF för att läsa de fem fiktiva PDF-handlingarna för Hus H, revision 00, och uppdatera grafen. PDF-filerna förblir oförändrade. TR-01 till TR-05 täcker de 15 modellerade rummen på plan 1. Handlingarna omfattar även plan 2. IFC-modellen anger 2 400 mm för alla rum. Typrumsbeskrivningen anger 2 400 mm för badrum och 2 700 mm för övriga rum. Avvikelser visas i rumspanelen.
+Kör `python3 scripts/hus.py` med Node 24 och PyMuPDF för att läsa de fem fiktiva PDF-handlingarna för Hus H, revision 00, och uppdatera grafen. PDF-filerna förblir oförändrade. Skriptet kontrollerar rummen och sidoytorna mot FIMA_Rum.csv och FIMA_Vaggytor.csv. TR-01 till TR-05 gäller för 30 rum. De fyra klädkamrarna saknar eget typrum. TR-06 Förråd visas därför som ett förslag med provisionalType=true. Badrummen har höjden 2 400 mm och övriga rum 2 700 mm.

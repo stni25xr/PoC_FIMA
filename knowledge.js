@@ -4,10 +4,10 @@ export function knowledge(nodes,documents){
   const node=id=>nodes.get(id);
   const house=node('https://example.org/fima/hus-h/building');
   if(!house)return null;
-  const level=node(house.floor[0]),model=documents.get(house.source[0]);
+  const levels=house.floor.map(node),model=documents.get(house.source[0]);
   const refs=model.references.map(id=>documents.get(id));
   const specs=[...documents.values()].filter(d=>d.fictional&&d.project===house.name);
-  const spaces=new Map(level.spaces.map(node).map(r=>[r.globalId,r]));
+  const spaces=new Map(levels.flatMap(level=>level.spaces).map(node).map(r=>[r.globalId,r]));
   const pages=ids=>ids.map(node).map(sheet=>({sheet,doc:documents.get(sheet.document)}));
   for(const d of specs)d.byRoom={};
   for(const [guid,room] of spaces){
@@ -27,7 +27,7 @@ export function knowledge(nodes,documents){
     const current=links.find(l=>l.sheet['@id']===focus);
     return {r,items,item,links,current};
   }
-  return {select,model,refs,specs,level,house,spaces};
+  return {select,model,refs,specs,levels,house,spaces};
 }
 export function graphPanel(graph,o,side,component){
   const {items,item,links,current,r}=graph.select(o,side,component);
@@ -35,28 +35,30 @@ export function graphPanel(graph,o,side,component){
   const row=(d,label,note)=>`<button class="kg-row ${d===target?'match':''}" data-file="${esc(d.name)}" title="${esc(d.name)}">
     <strong>${esc(label)}</strong><span>${esc(note)}</span></button>`;
   const path=item?(side?'Rumsgräns '+item.number:item.name):'Rum';
-  const detail=item?(side?current.sheet.fields.find(f=>f.label==='Väggar').value:item.description):'';
+  const detail=current?(side?current.sheet.fields.find(f=>f.label==='Väggar').value:item.description):'';
   const refs=[...graph.refs].sort((a,b)=>Number(!!b.viaFloor)-Number(!!a.viaFloor));
   const specRows=graph.specs.map(d=>{
     const sheet=links.find(l=>l.doc===d)?.sheet;
-    return row(d,d.number+' · '+d.shortTitle,d.scope==='Hela huset'?'Hela huset · s. 2':sheet?sheet.section+' · s. '+sheet.page:'15 rum');
+    return row(d,d.number+' · '+d.shortTitle,d.scope==='Hela huset'?'Hela huset · s. 2':sheet?sheet.section+' · s. '+sheet.page:d.roomIds.length+' rum');
   }).join('');
   return `<section class="kg">
-   ${r?`<div class="kg-path">Hus H <i>›</i> Plan 1 <i>›</i> ${esc(o.apartment)} <i>›</i> ${esc(o.code.slice(-3))} · ${esc(r.roomType)}</div>
+   ${r?`<div class="kg-path">Hus H <i>›</i> ${esc(o.floor)} <i>›</i> ${esc(o.apartment)} <i>›</i> ${esc(o.code.slice(-3))} · ${esc(r.roomType)}</div>
+    ${r.provisionalType?'<div class="kg-warning">Klädkammare saknar eget typrum. TR-06 Förråd är ett förslag som behöver verifieras.</div>':''}
+    ${item?.virtual?'<p>Virtuell gräns eller öppning. Inget väggmaterial är kopplat till ytan.</p>':''}
     ${r.heightInModelMm!==r.heightInSpecMm?`<div class="kg-warning"><b>Kontrollera rumshöjden</b><br>IFC ${r.heightInModelMm} mm · Typrum ${r.heightInSpecMm} mm</div>`:''}
     <div class="kg-title">Komponenter och luftflöden <small>Fiktiva exempel</small></div>
     <div class="kg-items">${items.map(e=>`<button aria-pressed="${item===e}" data-item="${esc(e.number)}">${esc(e.name)}</button>`).join('')}</div>
-    ${item?`<div class="kg-focus"><b>${esc(path)} · ${esc(target.description)} · s. ${current.sheet.page}</b>
+    ${current?`<div class="kg-focus"><b>${esc(path)} · ${esc(target.description)} · s. ${current.sheet.page}</b>
     <p>${esc(detail)}</p><small>${side?'Fiktivt ytskikt för rummet':item['@type']==='fima:AirFlow'?'Fiktivt luftflöde':esc(item.number)+' · Fiktiv komponent'}</small></div>`:''}
     <details class="kg-rel"><summary>Visa kopplingar i kunskapsgrafen</summary>
-     <p>Hus H → Plan 1 → ${esc(o.apartment)} → ${esc(o.label)} (${esc(o.code)})</p>
+     <p>Hus H → ${esc(o.floor)} → ${esc(o.apartment)} → ${esc(o.label)} (${esc(o.code)})</p>
      <p>bot:Space · ${esc(o.guid)}</p>
-     ${item?`<p>${side?'fima:hasBoundary':item['@type']==='fima:AirFlow'?'fima:airFlow':'bot:hasElement'} → ${esc(path)} → fima:describedBy → ${esc(target.name)} · s. ${current.sheet.page}</p>`:''}
-     <p>Rummet är kopplat till fyra typrumsavsnitt. Byggbeskrivningen gäller via Hus H. De två planritningarna gäller via Plan 1.</p>
+     ${current?`<p>${side?'fima:hasBoundary':item['@type']==='fima:AirFlow'?'fima:airFlow':'bot:hasElement'} → ${esc(path)} → fima:describedBy → ${esc(target.name)} · s. ${current.sheet.page}</p>`:''}
+     <p>Rummet är kopplat till fyra typrumsavsnitt. Byggbeskrivningen gäller via Hus H. De två planritningarna gäller via ${esc(o.floor)}.</p>
      <a download href="./data/hus-h/graph.jsonld">Graf · JSON-LD</a> · <a download href="./data/hus-h/ontology.ttl">Ontologi · TTL</a>
     </details>`:''}
    <div class="kg-title">Beskrivningar <small>5 fiktiva PDF</small></div>${specRows}
-   <div class="kg-title">Modell och planritningar <small>Plan 1</small></div>
+   <div class="kg-title">Modell och planritningar <small>${esc(o.floor)}</small></div>
    ${row(graph.model,'Hus H · Rumsmodell','IFC')}
    ${refs.filter(d=>d.viaFloor).map(d=>row(d,d.name,d.drawingType)).join('')}
    ${r?`<a class="ifc-sources" href="#ritningar/ifc-${esc(o.guid)}">${icon('files',16)} Visa rumsurval i arkivet</a>`:''}
@@ -73,7 +75,7 @@ export function showSpec(modal,d,rooms){
   if(d.selectedRoom&&d.byRoom[d.selectedRoom]&&d.scope!=='Hela huset')list.value=d.selectedRoom;
   function refresh(){
     const sheet=d.byRoom[list.value];
-    body.innerHTML=`<h3>${esc(d.number)} · Rev. 00 · ${esc(sheet.section)} · s. ${sheet.page} av ${d.pages}</h3>${sheet.fields.map(f=>`<div><b>${esc(f.label)}</b><span>${esc(f.value)}</span></div>`).join('')}`;
+    body.innerHTML=(rooms[list.value].name==='Klädkammare'&&sheet.section==='TR-06'?'<div class="kg-warning">Förslag för klädkammare · TR-06 Förråd</div>':'')+`<h3>${esc(d.number)} · Rev. 00 · ${esc(sheet.section)} · s. ${sheet.page} av ${d.pages}</h3>${sheet.fields.map(f=>`<div><b>${esc(f.label)}</b><span>${esc(f.value)}</span></div>`).join('')}`;
     a.href=d.file+'#page='+sheet.page;
     a.textContent='Öppna PDF · sida '+sheet.page;
   }

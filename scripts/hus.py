@@ -1,5 +1,5 @@
-"""Link supplied revision 00 PDFs to the spatial draft. Requires PyMuPDF and Node."""
-import json,subprocess
+"""Link supplied revision 00 PDFs to the two-storey IFC. Requires PyMuPDF and Node."""
+import csv,json,subprocess
 from pathlib import Path
 import fitz,hashlib
 root=Path(__file__).resolve().parents[1]
@@ -29,13 +29,33 @@ docs=[
  ('VS-H-001','Rambeskrivning Rörsystem VS','VS','Rörsystem VS'),
  ('V-H-001','Rambeskrivning Luftbehandlingssystem','Ventilation','Luftbehandling'),
  ('A-H-002','Rambeskrivning Bygg','Bygg','Rambeskrivning Bygg')]
-types={'Sovrum':'TR-01','Vardagsrum':'TR-02','Kök':'TR-03','Badrum':'TR-04','Hall':'TR-05'}
+types={'Sovrum':'TR-01','Vardagsrum':'TR-02','Kök':'TR-03','Badrum':'TR-04','Hall':'TR-05','Klädkammare':'TR-06'}
 # Labels represent examples from the applicable register row, not surveyed equipment.
 items={
- 'E-H-001':['Takuttag','Datauttag','Bänkuttag','Spegelbelysning','Takarmatur'],
- 'VS-H-001':['Radiator','Radiator','Diskho','Tvättställ',None],
- 'V-H-001':['Tilluft','Tilluft','Spiskåpa','Frånluft','Överluft']}
+ 'E-H-001':['Takuttag','Datauttag','Bänkuttag','Spegelbelysning','Takarmatur','Takarmatur'],
+ 'VS-H-001':['Radiator','Radiator','Diskho','Tvättställ',None,None],
+ 'V-H-001':['Tilluft','Tilluft','Spiskåpa','Frånluft','Överluft','Överluft']}
 rooms=m['spaces']
+def register(name):
+ with (root/'data/ifc'/name).open(encoding='utf-8-sig') as file:
+  rows=list(csv.DictReader(file,delimiter=';'))
+  by_guid={row['IFCGUID']:row for row in rows}
+  assert len(rows)==len(by_guid)
+  return by_guid
+rr=register('FIMA_Rum.csv')
+ss=register('FIMA_Vaggytor.csv')
+assert len(rr)==len(rooms)==34 and len(ss)==sum(len(r['sides']) for r in rooms)==258
+for r in rooms:
+ row=rr[r['guid']]
+ assert (row['RoomID'],row['RoomName'],row['ApartmentID'],'Plan '+row['Plan'])==(r['code'],r['label'],r['apartment'],r['floor'])
+ assert float(row['GeometryArea_m2'])==r['props']['GeometryArea_m2'] and int(row['Height_mm'])==round(r['height']*1000)
+ assert (float(row['DeclaredArea_m2']) if row['DeclaredArea_m2'] else None)==r['props'].get('DeclaredArea_m2')
+ for side in r['sides']:
+  v=ss[side['guid']]
+  assert (v['SurfaceID'],v['RoomGUID'],v['RoomID'],v['Plan'],v['Height_mm'])==(side['code'],r['guid'],r['code'],row['Plan'],row['Height_mm'])
+  assert float(v['Length_mm'])/1000==side['length'] and float(v['Area_m2'])==side['area']
+  assert (v['Type']=='Virtual')==side['virtual']
+src['sha256']=hashlib.sha256((root/src['file']).read_bytes()).hexdigest()
 links={r['code']:dict(sheets=[],elements=[],boundaries=[]) for r in rooms}
 def field(k,v):return dict(label=k,value=v)
 def section(page,t):
@@ -63,7 +83,7 @@ for tag,title,discipline,short in docs:
   n=int(t[-1])-1
   number=3+n//2 if tag=='A-H-001' else 3
   rows=section(pages[number-1],t)
-  assert label in rows[0]
+  assert ('Förråd' if label=='Klädkammare' else label) in rows[0]
   if tag=='A-H-001':
    assert rows[7]=='V – Vägg' and rows[11]=='Rumshöjd (mm)'
    fields=[field(key,rows[4+2*i]) for i,key in enumerate(['Golv','Sockel','Väggar','Tak','Rumshöjd (mm)','Anmärkning'])]
@@ -75,19 +95,21 @@ for tag,title,discipline,short in docs:
     links[code]['heightInSpecMm']=int(rows[12]);links[code]['heightInModelMm']=round(1000*r['height'])
     for side in r['sides']:
      num=side['index']+1
-     links[code]['boundaries'].append(add('side/'+code+'/'+str(num),'fima:RoomBoundary',number=str(num),name='Sidoyta '+str(num),lengthM=round(side['length'],5),areaM2=round(side['area'],5),source=[src['@id']],describedBy=[sheet]))
+     links[code]['boundaries'].append(add('side/'+side['guid'],'fima:RoomBoundary',number=str(num),name=side['code'],globalId=side['guid'],virtual=side['virtual'],lengthM=side['length'],heightMm=round(1000*r['height']),areaM2=side['area'],source=[src['@id']],describedBy=[] if side['virtual'] else [sheet]))
    elif items[tag][n]:
     ident=code+'-'+tag.split('-')[0]+'01'
     name=items[tag][n]
-    kind='fima:AirFlow' if name in ['Tilluft','Frånluft','Överluft'] else 'fima:Component'
+    kind='fima:AirFlow' if name in ['Tilluft','Frånluft','Överluft','Överluft'] else 'fima:Component'
     resource=add('item/'+ident,kind,number=ident,name=name,discipline=discipline,fictional=True,describedBy=[sheet],description=rows[1])
     if kind=='fima:AirFlow':
      context['airFlow']={'@id':'fima:airFlow','@type':'@id'}
      links[code]['airFlow']=resource
     else:links[code]['elements'].append(resource)
-ids={r['code']:add('room/'+r['guid'],'bot:Space',name=r['label'],number=r['code'],globalId=r['guid'],roomType=types[r['label']],areaM2=r['props']['gross floor area'],source=[src['@id']],**links[r['code']]) for r in rooms}
-zones=[add('apt/'+a['code'],'bot:Zone',number=a['code'],name=a['label'],globalId=a['guid'],spaces=[ids[r['code']] for r in a['spaces']]) for a in m['zones']]
-floor=add('plan-1','bot:Storey',name='Plan 1',zones=zones,spaces=list(ids.values()),references=[n['@id'] for n in nodes if 'Plan 1' in n.get('floorPlans',[])])
-add('building','bot:Building',name='Hus H',floor=[floor],sheets=[common],source=[src['@id']])
+ids={r['code']:add('room/'+r['guid'],'bot:Space',name=r['label'],number=r['code'],globalId=r['guid'],roomType=types[r['label']],provisionalType=r['label']=='Klädkammare',areaM2=r['props']['GeometryArea_m2'],source=[src['@id']],**links[r['code']]) for r in rooms}
+floors=[]
+for f in m['floors']:
+ zones=[add('apt/'+a['code'],'bot:Zone',number=a['code'],name=a['label'],globalId=a['guid'],spaces=[ids[r['code']] for r in a['spaces']]) for a in f['zones']]
+ floors.append(add('plan-'+f['floor'][-1],'bot:Storey',name=f['floor'],globalId=f['guid'],elevationM=f['elevation'],zones=zones,spaces=[ids[r['code']] for r in f['spaces']],references=[n['@id'] for n in nodes if f['floor'] in n.get('floorPlans',[])]))
+add('building','bot:Building',name='Hus H',globalId=m['guid'],floor=floors,sheets=[common],source=[src['@id']])
 (out/'graph.jsonld').write_text(json.dumps({'@context':context,'@graph':nodes},indent=2,ensure_ascii=False)+'\n')
 print(len(nodes),'resources',len(rooms),'rooms')

@@ -120,7 +120,7 @@ nodes.append({'@id':'https://example.org/fima/jpet/7.1','@type':'foaf:Document',
  'description':'Byggbeskrivning (exempel) · AF','date':'2026-01-13','category':'Administrativa föreskrifter · BIM-konsultation',
  'number':'7.1','originalTitle':'Förfrågningsunderlag – Administrativa föreskrifter, BIM konsultation',
  'projectTitle':'Transshipment Center – JPET logistic HOME','pages':15,'file':'./data/jpet/'+jpet})
-nodes.append({'@id': 'https://example.org/fima/hus-h/ifc', '@type': 'foaf:Document', 'project': 'Hus H', 'name': 'Hus_H_Spatial_Draft.ifc', 'format': 'IFC', 'discipline': 'BIM', 'description': 'Plan 1 · 15 rum och 3 lägenheter', 'date': '2026-11-23', 'category': 'Rumsmodell · Utkast', 'file': './data/ifc/Hus_H_Spatial_Draft.ifc'})
+nodes.append({'@id': 'https://example.org/fima/hus-h/ifc', '@type': 'foaf:Document', 'project': 'Hus H', 'name': 'FIMA_Hus_H.ifc', 'format': 'IFC', 'discipline': 'BIM', 'description': 'Plan 1 och 2 · 34 rum och 6 lägenheter', 'date': '2026-12-14', 'category': 'Rumsmodell · IFC4', 'file': './data/ifc/FIMA_Hus_H.ifc'})
 from lerhagen import add_drawings
 add_drawings(nodes,context)
 for node in nodes:

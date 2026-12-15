@@ -12,7 +12,7 @@ const rows=catalog(documents,rooms);
 const search=filters=>queryCatalog(rows,filters,'name',true,1);
 test('One row per shared document, with all source links',()=>{
   assert.equal(rows.length,28);
-  assert.equal(search({format:'IFC',text:'hus h'}).items[0].name,'Hus_H_Spatial_Draft.ifc');
+  assert.equal(search({format:'IFC',text:'hus h'}).items[0].name,'FIMA_Hus_H.ifc');
   assert.equal(rows.find(r=>r.name==='Planritning.pdf').roomIds.length,3);
   assert.equal(search({room:'unlinked'}).total,15);
   assert.equal(search({format:'Word',room:'living'}).total,1);
@@ -55,8 +55,8 @@ test('Hus H rooms have an IFC source and two floor plan references',()=>{
     const hit=search({room:'ifc-'+space.guid,text:space.code});
     assert.equal(hit.total,8);
     assert.ok(hit.items.some(d=>d.file===ifcUrl));
-    assert.deepEqual(hit.items.filter(d=>d.viaFloor==='Plan 1').map(d=>d.name),['A303-06.pdf','A306-13.pdf']);
-    assert.ok(hit.items.every(d=>d.roomIds.length===15));
+    assert.deepEqual(hit.items.filter(d=>d.viaFloor&&d.floorPlans.includes(space.floor)).map(d=>d.name),['A303-06.pdf','A306-13.pdf']);
+    assert.ok(hit.items.every(d=>d.roomIds.length===34));
   }
 });
 
@@ -79,11 +79,11 @@ test('Hus H resolves room, component, side and building pages through JSON-LD',(
   assert.equal(graph.refs.length,13);
   assert.equal(search({project:'Hus H',text:'Fiktiv beskrivning'}).total,5);
   assert.equal(search({project:'Hus H',text:'TR-03'}).total,4);
-  assert.equal([...graph.spaces.values()].filter(r=>r.heightInModelMm!==r.heightInSpecMm).length,12);
+  assert.equal([...graph.spaces.values()].filter(r=>r.heightInModelMm!==r.heightInSpecMm).length,0);
   for(const o of model.spaces){
     const {items,links}=graph.select(o);
-    assert.equal(items.length,o.label==='Hall'?2:3);
-    assert.deepEqual(links.map(l=>l.sheet.page),[{Vardagsrum:3,Sovrum:3,Kök:4,Badrum:4,Hall:5}[o.label],3,3,3,2]);
+    assert.equal(items.length,['Hall','Klädkammare'].includes(o.label)?2:3);
+    assert.deepEqual(links.map(l=>l.sheet.page),[{Vardagsrum:3,Sovrum:3,Kök:4,Badrum:4,Hall:5,Klädkammare:5}[o.label],3,3,3,2]);
     for(const e of items){
       const chosen=graph.select(o,null,e.number);
       assert.equal(chosen.current.doc.discipline,e.discipline);
@@ -91,8 +91,21 @@ test('Hus H resolves room, component, side and building pages through JSON-LD',(
     }
     for(let i=0;i<o.points.length;i++){
       const side=graph.select(o,{index:i});
-      assert.equal(side.current.doc.number,'A-H-001');
+      assert.equal(side.item.globalId,o.surfaces[i].guid);
+      assert.equal(side.current?.doc.number,o.surfaces[i].virtual?undefined:'A-H-001');
       assert.equal(side.item.number,String(i+1));
+    }
+  }
+});
+
+test('Panels resolve all real and virtual sides on the selected floor',async()=>{
+  const {graphPanel}=await import('../knowledge.js');
+  for(const o of model.spaces){
+    assert.equal(rooms['ifc-'+o.guid].floor,o.floor);
+    for(const s of o.surfaces){
+      const html=graphPanel(graph,o,s);
+      assert.ok(html.includes(o.floor)&&!html.includes('undefined'));
+      assert.equal(html.includes('Fiktivt ytskikt'),!s.virtual);
     }
   }
 });

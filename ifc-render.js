@@ -1,7 +1,7 @@
 import {sides} from './ifc-data.js';
 
-// Orthographic projection. For these equal-height prisms, all top faces
-// lie in one plane. Order the front edges along overlapping view rays.
+// Orthographic projection. The storey is drawn independently. Top faces
+// are drawn after sides. Order the front edges along overlapping view rays.
 export function orderSides(faces){
   const before=faces.map(()=>[]);
   for(let i=0;i<faces.length;i++){
@@ -79,13 +79,14 @@ export function createIfcScene(canvas,model,onPick,onHover){
         tops.push({points:roof,tone:0,object});
         if(flat)continue;
         const values=sides(object);
+        const reverse=points.reduce((sum,[x,y],i)=>{const [u,v]=points[(i+1)%points.length];return sum+x*v-y*u},0)>0;
         for(let i=0;i<roof.length;i++){
-          const j=(i+1)%roof.length,p=roof[i],q=roof[j];
+          const j=(i+1)%roof.length,p=roof[reverse?j:i],q=roof[reverse?i:j];
           if(p[0]-q[0]<.001)continue;
           edges.push({object,side:values[i],left:q[0],right:p[0],
             depth:x=>q[2]+(x-q[0])/(p[0]-q[0])*(p[2]-q[2]),
             tone:p[2]>q[2]?1:2,
-            points:[p,q,point(points[j],elevation),point(points[i],elevation)]});
+            points:[p,q,point(points[reverse?i:j],elevation),point(points[reverse?j:i],elevation)]});
         }
       }
       orderSides(edges).forEach(paint);tops.forEach(paint);
@@ -93,10 +94,18 @@ export function createIfcScene(canvas,model,onPick,onHover){
     if(!flat){
       ctx.save();ctx.shadowBlur=15;ctx.shadowOffsetY=9;ctx.shadowOffsetX=4;ctx.shadowColor='#23464244';
       ctx.fillStyle='#809c96';
-      for(const o of (zones.length?zones:rooms))ctx.fill(poly(o.points.map(p=>point(p,0))));
+      for(const o of (zones.length?zones:rooms))ctx.fill(poly(o.points.map(p=>point(p,o.elevation))));
       ctx.restore();
     }
     layer(zones);layer(rooms);
+    if(selection?.side){
+      const {object:o,side}=selection,z=o.elevation+o.height;
+      const a=point(o.points[side.index],z),b=point(o.points[(side.index+1)%o.points.length],z);
+      ctx.save();ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+      ctx.strokeStyle='#ad4a00';ctx.lineWidth=4;
+      if(side.virtual)ctx.setLineDash([6,4]);
+      ctx.stroke();ctx.restore();
+    }
     // Labels on the tops use the same positions and picking as the actual profiles.
     const labels=[];
     for(const o of rooms){

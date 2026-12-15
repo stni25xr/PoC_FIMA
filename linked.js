@@ -38,13 +38,13 @@ export function indexGraph(nodes,model=null) {
   // are included in room results, and their connection is via the storey.
   const refs=(source?.references||[]).map(id=>documents.get(id)).filter(Boolean);
   for(const d of refs)d.isReference=true;
-  const plans=refs.filter(d=>d.floorPlans?.includes(model?.floor));
-  for(const d of plans)d.viaFloor=model.floor;
+  const plans=refs.filter(d=>model?.floors.some(f=>d.floorPlans?.includes(f.floor)));
+  for(const d of plans)d.viaFloor=d.floorPlans.join(' / ');
   if(model&&source)for(const space of model.spaces){
     const key='ifc-'+space.guid;
-    catalogRooms[key]={number:space.code,name:space.label,floor:model.floor,function:space.objectType};
+    catalogRooms[key]={number:space.code,name:space.label,floor:space.floor,function:space.objectType};
     source.roomIds.push(key);
-    for(const d of plans)d.roomIds.push(key);
+    for(const d of plans)if(d.floorPlans.includes(space.floor))d.roomIds.push(key);
   }
   const graph=knowledge(byId,documents);
   return {graph,rooms,catalogRooms,levels,documents:[...documents.values()]};
