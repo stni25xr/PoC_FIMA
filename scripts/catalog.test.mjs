@@ -109,3 +109,15 @@ test('Panels resolve all real and virtual sides on the selected floor',async()=>
     }
   }
 });
+
+test('Room document groups start collapsed and retain all document links on both floors',async()=>{
+  const {graphPanel}=await import('../knowledge.js');
+  for(const o of model.spaces){
+    const html=graphPanel(graph,o);
+    const groups=[...html.matchAll(/<details class="kg-docs" data-group="(\w+)">([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(groups.map(m=>m[1]),['specs','plans','refs']);
+    assert.deepEqual(groups.map(m=>m[2].split('data-file=').length-1),[5,3,11]);
+    assert.ok(groups.every(m=>m[2].includes('<summary>')));
+    assert.ok(groups[1][2].includes(o.floor));
+  }
+});

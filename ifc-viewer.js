@@ -1,4 +1,4 @@
-import {graphPanel} from './knowledge.js';
+import {graphPanel} from './knowledge.js?v=groups1';
 import {icon} from './gis.js';
 import {loadHusH,ifcUrl} from './ifc-data.js';
 import {createIfcScene} from './ifc-render.js';
@@ -62,7 +62,12 @@ export function husViewer(main,params,graph,showDoc){
   $('.ifc-sheet').hidden=!plan;
   $('.ifc-sheet').onclick=()=>showDoc({...plan,showFloor:$("#current-floor").textContent});
   let scene,disposed=false,selection=null,isolate=null,scroll=0;
+  const openGroups=new Set();
   function pick(face){
+    for(const group of info.querySelectorAll('.kg-docs')){
+      if(group.open)openGroups.add(group.dataset.group);
+      else openGroups.delete(group.dataset.group);
+    }
     if(!selection&&face)scroll=nav.scrollTop;
     selection=face;
     scene.select(face);
@@ -71,6 +76,7 @@ export function husViewer(main,params,graph,showDoc){
     if(!face&&isolate){isolate=null;scene.isolate(null)}
     $('#kg-start').hidden=!!face;
     info.innerHTML=face?inspector(face,isolate,graph):'';
+    for(const group of info.querySelectorAll('.kg-docs'))group.open=openGroups.has(group.dataset.group);
     nav.scrollTop=face?0:scroll;
     if(!face)return;
     const selector=$('#choose-side');

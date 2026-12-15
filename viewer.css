@@ -226,3 +226,10 @@
 #pdf-reader{width:96vw;max-width:1450px;max-height:96dvh;padding:14px}
 #pdf-reader .dialog-head{margin:0 0 10px}
 #pdf-reader .pdf-frame{display:block;height:calc(96dvh - 100px);margin:0}
+.kg-docs{border-top:1px solid #dfeae6}
+.kg-docs:last-child{border-bottom:1px solid #dfeae6}
+.kg-docs>summary{padding:11px 2px;gap:6px;color:#173f39;font-size:14px;font-weight:700}
+.kg-docs>summary small{margin-left:auto;white-space:nowrap;font-weight:500;font-size:12px;color:#526965}
+.kg-docs[open]>summary{color:#087667}
+.kg-docs>summary:focus-visible{outline:2px solid #087667;outline-offset:-2px}
+.kg-docs[open]{padding-bottom:6px}

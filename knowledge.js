@@ -57,13 +57,20 @@ export function graphPanel(graph,o,side,component){
      <p>Rummet är kopplat till fyra typrumsavsnitt. Byggbeskrivningen gäller via Hus H. De två planritningarna gäller via ${esc(o.floor)}.</p>
      <a download href="./data/hus-h/graph.jsonld">Graf · JSON-LD</a> · <a download href="./data/hus-h/ontology.ttl">Ontologi · TTL</a>
     </details>`:''}
-   <div class="kg-title">Beskrivningar <small>5 fiktiva PDF</small></div>${specRows}
-   <div class="kg-title">Modell och planritningar <small>${esc(o.floor)}</small></div>
+   <details class="kg-docs" data-group="specs">
+    <summary>Beskrivningar <small>${graph.specs.length} fiktiva PDF</small></summary>
+    ${specRows}
+   </details>
+   <details class="kg-docs" data-group="plans">
+   <summary>Modell och planritningar <small>${esc(o.floor)}</small></summary>
    ${row(graph.model,'Hus H · Rumsmodell','IFC')}
    ${refs.filter(d=>d.viaFloor).map(d=>row(d,d.name,d.drawingType)).join('')}
    ${r?`<a class="ifc-sources" href="#ritningar/ifc-${esc(o.guid)}">${icon('files',16)} Visa rumsurval i arkivet</a>`:''}
-   <div class="kg-title">Övriga referenser <small>Via modellen</small></div>
+   </details>
+   <details class="kg-docs" data-group="refs">
+   <summary>Övriga referenser <small>${refs.filter(d=>!d.viaFloor).length} via modellen</small></summary>
    ${refs.filter(d=>!d.viaFloor).map(d=>row(d,d.name,d.description)).join('')}
+   </details>
    </section>`;
 }
 export function showSpec(modal,d,rooms){
