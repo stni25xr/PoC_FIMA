@@ -1,0 +1,2966 @@
+{
+  "@context": {
+    "@vocab": "https://example.org/fima/terms/",
+    "demo": "https://example.org/fima/demo/",
+    "bot": "https://w3id.org/bot#",
+    "dc": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "name": "dc:title",
+    "date": "dc:issued",
+    "number": "dc:identifier",
+    "format": "dc:format",
+    "description": "dc:description",
+    "source": {
+      "@id": "dc:source",
+      "@type": "@id"
+    },
+    "spaces": {
+      "@id": "bot:hasSpace",
+      "@type": "@id"
+    },
+    "floor": {
+      "@id": "bot:hasStorey",
+      "@type": "@id"
+    },
+    "references": {
+      "@id": "dc:references",
+      "@type": "@id"
+    },
+    "fima": "https://example.org/fima/terms/",
+    "elements": {
+      "@id": "bot:hasElement",
+      "@type": "@id"
+    },
+    "zones": {
+      "@id": "bot:containsZone",
+      "@type": "@id"
+    },
+    "boundaries": {
+      "@id": "fima:hasBoundary",
+      "@type": "@id"
+    },
+    "sheets": {
+      "@id": "fima:hasSheet",
+      "@type": "@id"
+    },
+    "document": {
+      "@id": "dc:isPartOf",
+      "@type": "@id"
+    },
+    "describedBy": {
+      "@id": "fima:describedBy",
+      "@type": "@id"
+    },
+    "airFlow": {
+      "@id": "fima:airFlow",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/fima/hus-h/ifc",
+      "@type": "foaf:Document",
+      "project": "Hus H",
+      "name": "Hus_H_Spatial_Draft.ifc",
+      "format": "IFC",
+      "discipline": "BIM",
+      "description": "Plan 1 · 15 rum och 3 lägenheter",
+      "date": "2026-11-23",
+      "category": "Rumsmodell · Utkast",
+      "file": "./data/ifc/Hus_H_Spatial_Draft.ifc",
+      "references": [
+        "https://example.org/fima/lerhagen/A303-06",
+        "https://example.org/fima/lerhagen/A306-13",
+        "https://example.org/fima/lerhagen/A355-11",
+        "https://example.org/fima/lerhagen/A355-31",
+        "https://example.org/fima/lerhagen/A377-01",
+        "https://example.org/fima/lerhagen/K30-00-000",
+        "https://example.org/fima/lerhagen/K33-01-003",
+        "https://example.org/fima/lerhagen/K33-01-013",
+        "https://example.org/fima/lerhagen/K33-04-004",
+        "https://example.org/fima/lerhagen/K33-04-007",
+        "https://example.org/fima/lerhagen/K33-04-008",
+        "https://example.org/fima/lerhagen/K33-04-009G",
+        "https://example.org/fima/lerhagen/K33-04-031"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/A303-06",
+      "@type": "foaf:Document",
+      "name": "A303-06.pdf",
+      "number": "A303:06",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Arkitektur",
+      "description": "Hus H · Planer, fasader och sektion",
+      "drawingType": "Översikt",
+      "scope": "Hus H",
+      "date": "2006-04-18",
+      "scaleA1": "1:100",
+      "scaleA3": "1:200",
+      "authorOrg": "Atrio Arkitekter Jönköping AB",
+      "jobNumber": "20032170",
+      "file": "./data/lerhagen/A303-06.pdf",
+      "preview": "./data/lerhagen/A303-06.png",
+      "sha256": "b90ba661a663fd8b21d3fa09a2ed4cd90a65d95e529e113947995c662d477b66",
+      "floorPlans": [
+        "Plan 1",
+        "Plan 2"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/A306-13",
+      "@type": "foaf:Document",
+      "name": "A306-13.pdf",
+      "number": "A306:13",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Arkitektur",
+      "description": "Hus H · Plan 1 och 2",
+      "drawingType": "Planritning",
+      "scope": "Hus H",
+      "date": "2006-04-18",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Atrio Arkitekter Jönköping AB",
+      "jobNumber": "20032170",
+      "file": "./data/lerhagen/A306-13.pdf",
+      "preview": "./data/lerhagen/A306-13.png",
+      "sha256": "b055b4be0c79180d23b6dd407af255838c0bd1ee3f1031b1bd75e04c8f26fb58",
+      "floorPlans": [
+        "Plan 1",
+        "Plan 2"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/A355-11",
+      "@type": "foaf:Document",
+      "name": "A355-11.pdf",
+      "number": "A 355:11",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Arkitektur",
+      "description": "Utvändiga fönster och fönsterdörrar",
+      "drawingType": "Uppställning",
+      "scope": "Projekt",
+      "date": "2006-04-18",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Atrio Arkitekter Jönköping AB",
+      "jobNumber": "20032170",
+      "file": "./data/lerhagen/A355-11.pdf",
+      "preview": "./data/lerhagen/A355-11.png",
+      "sha256": "fe0049d40f48260ec9bdae392a3def4a1be539e052185d02743cd460d4cd802a"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/A355-31",
+      "@type": "foaf:Document",
+      "name": "A355-31.pdf",
+      "number": "A 355:31",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Arkitektur",
+      "description": "Utvändiga och invändiga dörrar",
+      "drawingType": "Uppställning",
+      "scope": "Projekt",
+      "date": "2006-04-18",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Atrio Arkitekter Jönköping AB",
+      "jobNumber": "20032170",
+      "file": "./data/lerhagen/A355-31.pdf",
+      "preview": "./data/lerhagen/A355-31.png",
+      "sha256": "6301b3359146029acda1e73fdb651ae3f71b15794d52909b5e0b4f9f060c82f1"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/A377-01",
+      "@type": "foaf:Document",
+      "name": "A377-01.pdf",
+      "number": "A 377:01",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Arkitektur",
+      "description": "Skåp och vitvaror",
+      "drawingType": "Uppställning",
+      "scope": "Projekt",
+      "date": "2006-04-18",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Atrio Arkitekter Jönköping AB",
+      "jobNumber": "20032170",
+      "file": "./data/lerhagen/A377-01.pdf",
+      "preview": "./data/lerhagen/A377-01.png",
+      "sha256": "a01a59d6ef4bddd1f6008f132eabc68c131ea03dda87fd64aec185ede06b3952"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K30-00-000",
+      "@type": "foaf:Document",
+      "name": "K30-00-000.pdf",
+      "number": "K30-00-000",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Allmänna föreskrifter",
+      "drawingType": "Föreskrifter",
+      "scope": "Projekt",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K30-00-000.pdf",
+      "preview": "./data/lerhagen/K30-00-000.png",
+      "sha256": "ba82b4af10868f0d257b2895032999ae7104e73ec3391366ea49de1310119ddd"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-01-003",
+      "@type": "foaf:Document",
+      "name": "K33-01-003.pdf",
+      "number": "K33-01-003",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Bjälklag över plan 1 · Hus H",
+      "drawingType": "Bjälklagsplan",
+      "scope": "Hus H",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-01-003.pdf",
+      "preview": "./data/lerhagen/K33-01-003.png",
+      "sha256": "46c97f2ae9b8eee5fa96bf4f5e52da2eef1eb0f1f45972cc264dc2cfca80620e"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-01-013",
+      "@type": "foaf:Document",
+      "name": "K33-01-013.pdf",
+      "number": "K33-01-013",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Tak över plan 2 · Hus H",
+      "drawingType": "Takplan",
+      "scope": "Hus H",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-01-013.pdf",
+      "preview": "./data/lerhagen/K33-01-013.png",
+      "sha256": "2cf8e7816653de42d761355a3e83ac494bf549530542179d0ac85085ffdfc8f3"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-04-004",
+      "@type": "foaf:Document",
+      "name": "K33-04-004.pdf",
+      "number": "K33-04-004",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Detaljer hus F–H · Trappa T1",
+      "drawingType": "Detaljritning",
+      "scope": "Hus F–H",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-04-004.pdf",
+      "preview": "./data/lerhagen/K33-04-004.png",
+      "sha256": "779fc72db4d109ff9b56e9fc930e4b723ad8043377167110548496169c9a4c4d"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-04-007",
+      "@type": "foaf:Document",
+      "name": "K33-04-007.pdf",
+      "number": "K33-04-007",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Huvudsektion hus H",
+      "drawingType": "Sektion",
+      "scope": "Hus H",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-04-007.pdf",
+      "preview": "./data/lerhagen/K33-04-007.png",
+      "sha256": "803b346d26b6b4ad9c21c7a3416bd01527e4d86f76d31b0dfe44bd9ad573152b"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-04-008",
+      "@type": "foaf:Document",
+      "name": "K33-04-008.pdf",
+      "number": "K33-04-008",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Detaljer hus H",
+      "drawingType": "Detaljritning",
+      "scope": "Hus H",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-04-008.pdf",
+      "preview": "./data/lerhagen/K33-04-008.png",
+      "sha256": "95aec9a475bb829663a2f1d382e2c11cfd3f10087f86030ef0cbcbbe5dd26893"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-04-009G",
+      "@type": "foaf:Document",
+      "name": "K33-04-009G.pdf",
+      "number": "K33-04-009",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Pelarelevationer",
+      "drawingType": "Elevation",
+      "scope": "Projekt",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-04-009G.pdf",
+      "preview": "./data/lerhagen/K33-04-009G.png",
+      "sha256": "1b0b39a55b6c2c91d10000b953691d06922ec6eb77948f22394d893091585246"
+    },
+    {
+      "@id": "https://example.org/fima/lerhagen/K33-04-031",
+      "@type": "foaf:Document",
+      "name": "K33-04-031.pdf",
+      "number": "K33-04-031",
+      "format": "PDF",
+      "category": "Relationshandling",
+      "project": "Hus H",
+      "projectTitle": "Lerhagen II",
+      "propertyName": "Del av Kortebo 3:1, Kv. Taffeln",
+      "discipline": "Konstruktion",
+      "description": "Takstolar typ 4–5",
+      "drawingType": "Takstolar",
+      "scope": "Projekt",
+      "date": "2006-04-04",
+      "scaleA1": "1:50",
+      "scaleA3": "1:100",
+      "authorOrg": "Byggkonstruktioner AB",
+      "jobNumber": "04-172",
+      "file": "./data/lerhagen/K33-04-031.pdf",
+      "preview": "./data/lerhagen/K33-04-031.png",
+      "sha256": "bf8378d716309bce7a2aacd5901ad14b8a332106fe8cd892c704ddd80aea91ca"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/doc/A-H-001",
+      "@type": "foaf:Document",
+      "name": "A-H-001.pdf",
+      "format": "PDF",
+      "category": "Fiktiv beskrivning",
+      "fictional": true,
+      "project": "Hus H",
+      "discipline": "Arkitektur",
+      "description": "Typrumsbeskrivning Bygg",
+      "shortTitle": "Typrumsbeskrivning",
+      "number": "A-H-001",
+      "pages": 9,
+      "date": "2026-12-15",
+      "revision": "00",
+      "file": "./data/hus-h/A-H-001.pdf",
+      "scope": "Typrum",
+      "sha256": "835474cbe8a805622afbb3657141534e996b19c5349f961151b8b277b79ad277"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/A-H-001/TR-01",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/A-H-001",
+      "page": 3,
+      "section": "TR-01",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Golv",
+          "value": "Parkett / ek"
+        },
+        {
+          "label": "Sockel",
+          "value": "Träsockel"
+        },
+        {
+          "label": "Väggar",
+          "value": "Målad gips / S 1002-Y"
+        },
+        {
+          "label": "Tak",
+          "value": "Målad gips / vit"
+        },
+        {
+          "label": "Rumshöjd (mm)",
+          "value": "2700"
+        },
+        {
+          "label": "Anmärkning",
+          "value": "Garderob enligt inventering"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R02/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.19804,
+      "areaM2": 7.6753,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R02/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.84427,
+      "areaM2": 9.22625,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R02/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 0.84395,
+      "areaM2": 2.02547,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R02/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 2.61808,
+      "areaM2": 6.28339,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R02/5",
+      "@type": "fima:RoomBoundary",
+      "number": "5",
+      "name": "Sidoyta 5",
+      "lengthM": 4.45737,
+      "areaM2": 10.69769,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R01/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.1649,
+      "areaM2": 7.59576,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R01/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.8277,
+      "areaM2": 9.18648,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R01/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 0.80906,
+      "areaM2": 1.94174,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R01/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 2.70094,
+      "areaM2": 6.48226,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R01/5",
+      "@type": "fima:RoomBoundary",
+      "number": "5",
+      "name": "Sidoyta 5",
+      "lengthM": 4.49051,
+      "areaM2": 10.77722,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R01/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.11519,
+      "areaM2": 7.47646,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R01/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.8277,
+      "areaM2": 9.18648,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R01/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 0.84491,
+      "areaM2": 2.0278,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R01/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 2.55181,
+      "areaM2": 6.12434,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R01/5",
+      "@type": "fima:RoomBoundary",
+      "number": "5",
+      "name": "Sidoyta 5",
+      "lengthM": 4.45737,
+      "areaM2": 10.69769,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/A-H-001/TR-02",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/A-H-001",
+      "page": 3,
+      "section": "TR-02",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Golv",
+          "value": "Parkett / ek"
+        },
+        {
+          "label": "Sockel",
+          "value": "Träsockel"
+        },
+        {
+          "label": "Väggar",
+          "value": "Målad gips / S 1002-Y"
+        },
+        {
+          "label": "Tak",
+          "value": "Målad gips / vit"
+        },
+        {
+          "label": "Rumshöjd (mm)",
+          "value": "2700"
+        },
+        {
+          "label": "Anmärkning",
+          "value": "Fönsterbänk och solskydd"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R01/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.778,
+      "areaM2": 9.0672,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R01/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 4.50708,
+      "areaM2": 10.81699,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R01/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 3.778,
+      "areaM2": 9.0672,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R01/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 4.50708,
+      "areaM2": 10.81699,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R02/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.71172,
+      "areaM2": 8.90813,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R02/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 4.47394,
+      "areaM2": 10.73746,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R02/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 3.36374,
+      "areaM2": 8.07298,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R02/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 0.49711,
+      "areaM2": 1.19306,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R02/5",
+      "@type": "fima:RoomBoundary",
+      "number": "5",
+      "name": "Sidoyta 5",
+      "lengthM": 0.40926,
+      "areaM2": 0.98222,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R02/6",
+      "@type": "fima:RoomBoundary",
+      "number": "6",
+      "name": "Sidoyta 6",
+      "lengthM": 3.76142,
+      "areaM2": 9.02741,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.74486,
+      "areaM2": 8.98766,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 4.24196,
+      "areaM2": 10.1807,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 1.09363,
+      "areaM2": 2.62471,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 0.34797,
+      "areaM2": 0.83513,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/5",
+      "@type": "fima:RoomBoundary",
+      "number": "5",
+      "name": "Sidoyta 5",
+      "lengthM": 4.47394,
+      "areaM2": 10.73746,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/6",
+      "@type": "fima:RoomBoundary",
+      "number": "6",
+      "name": "Sidoyta 6",
+      "lengthM": 0.6131,
+      "areaM2": 1.47144,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/7",
+      "@type": "fima:RoomBoundary",
+      "number": "7",
+      "name": "Sidoyta 7",
+      "lengthM": 0.41525,
+      "areaM2": 0.9966,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R02/8",
+      "@type": "fima:RoomBoundary",
+      "number": "8",
+      "name": "Sidoyta 8",
+      "lengthM": 3.77799,
+      "areaM2": 9.06718,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/A-H-001/TR-03",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/A-H-001",
+      "page": 4,
+      "section": "TR-03",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Golv",
+          "value": "Linoleum / varmgrå"
+        },
+        {
+          "label": "Sockel",
+          "value": "Träsockel"
+        },
+        {
+          "label": "Väggar",
+          "value": "Målad gips; vitt kakel vid bänk"
+        },
+        {
+          "label": "Tak",
+          "value": "Målad gips / vit"
+        },
+        {
+          "label": "Rumshöjd (mm)",
+          "value": "2700"
+        },
+        {
+          "label": "Anmärkning",
+          "value": "Skåp, bänkskiva, stänkskydd"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R03/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.18147,
+      "areaM2": 7.63553,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R03/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.03234,
+      "areaM2": 7.27762,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R03/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 3.18147,
+      "areaM2": 7.63553,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R03/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 3.03234,
+      "areaM2": 7.27762,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R03/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 3.28089,
+      "areaM2": 7.87414,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R03/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.06548,
+      "areaM2": 7.35715,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R03/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 3.28089,
+      "areaM2": 7.87414,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R03/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 3.06548,
+      "areaM2": 7.35715,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R03/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 4.30824,
+      "areaM2": 10.33978,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R03/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 2.94949,
+      "areaM2": 7.07878,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R03/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 4.30824,
+      "areaM2": 10.33978,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R03/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 2.94949,
+      "areaM2": 7.07878,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/A-H-001/TR-04",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/A-H-001",
+      "page": 4,
+      "section": "TR-04",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Golv",
+          "value": "Halksäker våtrumsmatta / grå"
+        },
+        {
+          "label": "Sockel",
+          "value": "Uppvik matta"
+        },
+        {
+          "label": "Väggar",
+          "value": "Vitt kakel; kontrast blågrå"
+        },
+        {
+          "label": "Tak",
+          "value": "Målad fukttålig skiva"
+        },
+        {
+          "label": "Rumshöjd (mm)",
+          "value": "2400"
+        },
+        {
+          "label": "Anmärkning",
+          "value": "Spegel, stödhandtag, tätskikt"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R04/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 2.36953,
+      "areaM2": 5.68687,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R04/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 1.62387,
+      "areaM2": 3.89729,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R04/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 2.36953,
+      "areaM2": 5.68687,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R04/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 1.62387,
+      "areaM2": 3.89729,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R04/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 2.36953,
+      "areaM2": 5.68687,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R04/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 1.57416,
+      "areaM2": 3.77798,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R04/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 2.36953,
+      "areaM2": 5.68687,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R04/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 1.57416,
+      "areaM2": 3.77798,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R04/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 2.60152,
+      "areaM2": 6.24365,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R04/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 2.35296,
+      "areaM2": 5.6471,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R04/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 2.60152,
+      "areaM2": 6.24365,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R04/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 2.35296,
+      "areaM2": 5.6471,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/A-H-001/TR-05",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/A-H-001",
+      "page": 5,
+      "section": "TR-05",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Golv",
+          "value": "Linoleum / varmgrå"
+        },
+        {
+          "label": "Sockel",
+          "value": "Träsockel"
+        },
+        {
+          "label": "Väggar",
+          "value": "Målad gips / S 1002-Y"
+        },
+        {
+          "label": "Tak",
+          "value": "Målad gips / vit"
+        },
+        {
+          "label": "Rumshöjd (mm)",
+          "value": "2700"
+        },
+        {
+          "label": "Anmärkning",
+          "value": "Hatthylla, tröskel"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R05/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 1.12678,
+      "areaM2": 2.70427,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R05/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.06548,
+      "areaM2": 7.35715,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R05/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 1.12678,
+      "areaM2": 2.70427,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-001-R05/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 3.06548,
+      "areaM2": 7.35715,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R05/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 1.06049,
+      "areaM2": 2.54518,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R05/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.09862,
+      "areaM2": 7.43669,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R05/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 0.89479,
+      "areaM2": 2.1475,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R05/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 0.66281,
+      "areaM2": 1.59074,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R05/5",
+      "@type": "fima:RoomBoundary",
+      "number": "5",
+      "name": "Sidoyta 5",
+      "lengthM": 0.1657,
+      "areaM2": 0.39768,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-002-R05/6",
+      "@type": "fima:RoomBoundary",
+      "number": "6",
+      "name": "Sidoyta 6",
+      "lengthM": 2.43581,
+      "areaM2": 5.84594,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R05/1",
+      "@type": "fima:RoomBoundary",
+      "number": "1",
+      "name": "Sidoyta 1",
+      "lengthM": 0.9445,
+      "areaM2": 2.2668,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R05/2",
+      "@type": "fima:RoomBoundary",
+      "number": "2",
+      "name": "Sidoyta 2",
+      "lengthM": 3.01577,
+      "areaM2": 7.23785,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R05/3",
+      "@type": "fima:RoomBoundary",
+      "number": "3",
+      "name": "Sidoyta 3",
+      "lengthM": 0.9445,
+      "areaM2": 2.2668,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/side/APT-003-R05/4",
+      "@type": "fima:RoomBoundary",
+      "number": "4",
+      "name": "Sidoyta 4",
+      "lengthM": 3.01577,
+      "areaM2": 7.23785,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/doc/E-H-001",
+      "@type": "foaf:Document",
+      "name": "E-H-001.pdf",
+      "format": "PDF",
+      "category": "Fiktiv beskrivning",
+      "fictional": true,
+      "project": "Hus H",
+      "discipline": "El",
+      "description": "Rambeskrivning El- och telesystem",
+      "shortTitle": "El och tele",
+      "number": "E-H-001",
+      "pages": 4,
+      "date": "2026-12-15",
+      "revision": "00",
+      "file": "./data/hus-h/E-H-001.pdf",
+      "scope": "Typrum",
+      "sha256": "7d8fbe88a219736613bcf960ca57d545221c64c9a1b30c06bcc87800046577a6"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/E-H-001/TR-01",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/E-H-001",
+      "page": 3,
+      "section": "TR-01",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "4 dubbeluttag; takuttag; brytare"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R02-E01",
+      "@type": "fima:Component",
+      "number": "APT-001-R02-E01",
+      "name": "Takuttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-01"
+      ],
+      "description": "4 dubbeluttag; takuttag; brytare"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R01-E01",
+      "@type": "fima:Component",
+      "number": "APT-002-R01-E01",
+      "name": "Takuttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-01"
+      ],
+      "description": "4 dubbeluttag; takuttag; brytare"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R01-E01",
+      "@type": "fima:Component",
+      "number": "APT-003-R01-E01",
+      "name": "Takuttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-01"
+      ],
+      "description": "4 dubbeluttag; takuttag; brytare"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/E-H-001/TR-02",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/E-H-001",
+      "page": 3,
+      "section": "TR-02",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "6 dubbeluttag; 2 takuttag; datauttag"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R01-E01",
+      "@type": "fima:Component",
+      "number": "APT-001-R01-E01",
+      "name": "Datauttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-02"
+      ],
+      "description": "6 dubbeluttag; 2 takuttag; datauttag"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R02-E01",
+      "@type": "fima:Component",
+      "number": "APT-002-R02-E01",
+      "name": "Datauttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-02"
+      ],
+      "description": "6 dubbeluttag; 2 takuttag; datauttag"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R02-E01",
+      "@type": "fima:Component",
+      "number": "APT-003-R02-E01",
+      "name": "Datauttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-02"
+      ],
+      "description": "6 dubbeluttag; 2 takuttag; datauttag"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/E-H-001/TR-03",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/E-H-001",
+      "page": 3,
+      "section": "TR-03",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Bänkuttag; spis, kyl, frys; arbetsljus"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R03-E01",
+      "@type": "fima:Component",
+      "number": "APT-001-R03-E01",
+      "name": "Bänkuttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-03"
+      ],
+      "description": "Bänkuttag; spis, kyl, frys; arbetsljus"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R03-E01",
+      "@type": "fima:Component",
+      "number": "APT-002-R03-E01",
+      "name": "Bänkuttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-03"
+      ],
+      "description": "Bänkuttag; spis, kyl, frys; arbetsljus"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R03-E01",
+      "@type": "fima:Component",
+      "number": "APT-003-R03-E01",
+      "name": "Bänkuttag",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-03"
+      ],
+      "description": "Bänkuttag; spis, kyl, frys; arbetsljus"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/E-H-001/TR-04",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/E-H-001",
+      "page": 3,
+      "section": "TR-04",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Tak- och spegelbelysning; uttag enligt zonbedömning"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R04-E01",
+      "@type": "fima:Component",
+      "number": "APT-001-R04-E01",
+      "name": "Spegelbelysning",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-04"
+      ],
+      "description": "Tak- och spegelbelysning; uttag enligt zonbedömning"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R04-E01",
+      "@type": "fima:Component",
+      "number": "APT-002-R04-E01",
+      "name": "Spegelbelysning",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-04"
+      ],
+      "description": "Tak- och spegelbelysning; uttag enligt zonbedömning"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R04-E01",
+      "@type": "fima:Component",
+      "number": "APT-003-R04-E01",
+      "name": "Spegelbelysning",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-04"
+      ],
+      "description": "Tak- och spegelbelysning; uttag enligt zonbedömning"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/E-H-001/TR-05",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/E-H-001",
+      "page": 3,
+      "section": "TR-05",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Takarmatur; dubbeluttag"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R05-E01",
+      "@type": "fima:Component",
+      "number": "APT-001-R05-E01",
+      "name": "Takarmatur",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-05"
+      ],
+      "description": "Takarmatur; dubbeluttag"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R05-E01",
+      "@type": "fima:Component",
+      "number": "APT-002-R05-E01",
+      "name": "Takarmatur",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-05"
+      ],
+      "description": "Takarmatur; dubbeluttag"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R05-E01",
+      "@type": "fima:Component",
+      "number": "APT-003-R05-E01",
+      "name": "Takarmatur",
+      "discipline": "El",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-05"
+      ],
+      "description": "Takarmatur; dubbeluttag"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/doc/VS-H-001",
+      "@type": "foaf:Document",
+      "name": "VS-H-001.pdf",
+      "format": "PDF",
+      "category": "Fiktiv beskrivning",
+      "fictional": true,
+      "project": "Hus H",
+      "discipline": "VS",
+      "description": "Rambeskrivning Rörsystem VS",
+      "shortTitle": "Rörsystem VS",
+      "number": "VS-H-001",
+      "pages": 4,
+      "date": "2026-12-15",
+      "revision": "00",
+      "file": "./data/hus-h/VS-H-001.pdf",
+      "scope": "Typrum",
+      "sha256": "07b0ea5af8733c2b1c2209a2251c9ffb6867789146d86d44fc15da7201be689f"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/VS-H-001",
+      "page": 3,
+      "section": "TR-01",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Radiator med termostat; inget tappvatten"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R02-VS01",
+      "@type": "fima:Component",
+      "number": "APT-001-R02-VS01",
+      "name": "Radiator",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01"
+      ],
+      "description": "Radiator med termostat; inget tappvatten"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R01-VS01",
+      "@type": "fima:Component",
+      "number": "APT-002-R01-VS01",
+      "name": "Radiator",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01"
+      ],
+      "description": "Radiator med termostat; inget tappvatten"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R01-VS01",
+      "@type": "fima:Component",
+      "number": "APT-003-R01-VS01",
+      "name": "Radiator",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01"
+      ],
+      "description": "Radiator med termostat; inget tappvatten"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/VS-H-001",
+      "page": 3,
+      "section": "TR-02",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Radiator med termostat"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R01-VS01",
+      "@type": "fima:Component",
+      "number": "APT-001-R01-VS01",
+      "name": "Radiator",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02"
+      ],
+      "description": "Radiator med termostat"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R02-VS01",
+      "@type": "fima:Component",
+      "number": "APT-002-R02-VS01",
+      "name": "Radiator",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02"
+      ],
+      "description": "Radiator med termostat"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R02-VS01",
+      "@type": "fima:Component",
+      "number": "APT-003-R02-VS01",
+      "name": "Radiator",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02"
+      ],
+      "description": "Radiator med termostat"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/VS-H-001",
+      "page": 3,
+      "section": "TR-03",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Diskho; KV/VV; spillvatten; radiator"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R03-VS01",
+      "@type": "fima:Component",
+      "number": "APT-001-R03-VS01",
+      "name": "Diskho",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03"
+      ],
+      "description": "Diskho; KV/VV; spillvatten; radiator"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R03-VS01",
+      "@type": "fima:Component",
+      "number": "APT-002-R03-VS01",
+      "name": "Diskho",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03"
+      ],
+      "description": "Diskho; KV/VV; spillvatten; radiator"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R03-VS01",
+      "@type": "fima:Component",
+      "number": "APT-003-R03-VS01",
+      "name": "Diskho",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03"
+      ],
+      "description": "Diskho; KV/VV; spillvatten; radiator"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/VS-H-001",
+      "page": 3,
+      "section": "TR-04",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R04-VS01",
+      "@type": "fima:Component",
+      "number": "APT-001-R04-VS01",
+      "name": "Tvättställ",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R04-VS01",
+      "@type": "fima:Component",
+      "number": "APT-002-R04-VS01",
+      "name": "Tvättställ",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R04-VS01",
+      "@type": "fima:Component",
+      "number": "APT-003-R04-VS01",
+      "name": "Tvättställ",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/VS-H-001/TR-05",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/VS-H-001",
+      "page": 3,
+      "section": "TR-05",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Ingen separat tappvattenpunkt"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/doc/V-H-001",
+      "@type": "foaf:Document",
+      "name": "V-H-001.pdf",
+      "format": "PDF",
+      "category": "Fiktiv beskrivning",
+      "fictional": true,
+      "project": "Hus H",
+      "discipline": "Ventilation",
+      "description": "Rambeskrivning Luftbehandlingssystem",
+      "shortTitle": "Luftbehandling",
+      "number": "V-H-001",
+      "pages": 4,
+      "date": "2026-12-15",
+      "revision": "00",
+      "file": "./data/hus-h/V-H-001.pdf",
+      "scope": "Typrum",
+      "sha256": "922b03a252b60cf43ab48f56f1ceba63642bae61399f9d84f8f4bd484b40159f"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/V-H-001/TR-01",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/V-H-001",
+      "page": 3,
+      "section": "TR-01",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Tilluft 10 l/s; överluft till hall"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R02-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-001-R02-V01",
+      "name": "Tilluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-01"
+      ],
+      "description": "Tilluft 10 l/s; överluft till hall"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R01-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-002-R01-V01",
+      "name": "Tilluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-01"
+      ],
+      "description": "Tilluft 10 l/s; överluft till hall"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R01-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-003-R01-V01",
+      "name": "Tilluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-01"
+      ],
+      "description": "Tilluft 10 l/s; överluft till hall"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/V-H-001/TR-02",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/V-H-001",
+      "page": 3,
+      "section": "TR-02",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Tilluft 15 l/s; överluft"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R01-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-001-R01-V01",
+      "name": "Tilluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-02"
+      ],
+      "description": "Tilluft 15 l/s; överluft"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R02-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-002-R02-V01",
+      "name": "Tilluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-02"
+      ],
+      "description": "Tilluft 15 l/s; överluft"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R02-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-003-R02-V01",
+      "name": "Tilluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-02"
+      ],
+      "description": "Tilluft 15 l/s; överluft"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/V-H-001/TR-03",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/V-H-001",
+      "page": 3,
+      "section": "TR-03",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Frånluft 10 l/s; spiskåpa separat"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R03-V01",
+      "@type": "fima:Component",
+      "number": "APT-001-R03-V01",
+      "name": "Spiskåpa",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-03"
+      ],
+      "description": "Frånluft 10 l/s; spiskåpa separat"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R03-V01",
+      "@type": "fima:Component",
+      "number": "APT-002-R03-V01",
+      "name": "Spiskåpa",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-03"
+      ],
+      "description": "Frånluft 10 l/s; spiskåpa separat"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R03-V01",
+      "@type": "fima:Component",
+      "number": "APT-003-R03-V01",
+      "name": "Spiskåpa",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-03"
+      ],
+      "description": "Frånluft 10 l/s; spiskåpa separat"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/V-H-001/TR-04",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/V-H-001",
+      "page": 3,
+      "section": "TR-04",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Frånluft 15 l/s; överluft in"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R04-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-001-R04-V01",
+      "name": "Frånluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-04"
+      ],
+      "description": "Frånluft 15 l/s; överluft in"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R04-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-002-R04-V01",
+      "name": "Frånluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-04"
+      ],
+      "description": "Frånluft 15 l/s; överluft in"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R04-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-003-R04-V01",
+      "name": "Frånluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-04"
+      ],
+      "description": "Frånluft 15 l/s; överluft in"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/V-H-001/TR-05",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/V-H-001",
+      "page": 3,
+      "section": "TR-05",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "Installation",
+          "value": "Överluft mot våtrum"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-001-R05-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-001-R05-V01",
+      "name": "Överluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-05"
+      ],
+      "description": "Överluft mot våtrum"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-002-R05-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-002-R05-V01",
+      "name": "Överluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-05"
+      ],
+      "description": "Överluft mot våtrum"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/APT-003-R05-V01",
+      "@type": "fima:AirFlow",
+      "number": "APT-003-R05-V01",
+      "name": "Överluft",
+      "discipline": "Ventilation",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-05"
+      ],
+      "description": "Överluft mot våtrum"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/doc/A-H-002",
+      "@type": "foaf:Document",
+      "name": "A-H-002.pdf",
+      "format": "PDF",
+      "category": "Fiktiv beskrivning",
+      "fictional": true,
+      "project": "Hus H",
+      "discipline": "Bygg",
+      "description": "Rambeskrivning Bygg",
+      "shortTitle": "Rambeskrivning Bygg",
+      "number": "A-H-002",
+      "pages": 3,
+      "date": "2026-12-15",
+      "revision": "00",
+      "file": "./data/hus-h/A-H-002.pdf",
+      "scope": "Hela huset",
+      "sha256": "943a6efda7978ecd5a163182e4673b430f7ef30d44bdb42c4f625e9d044a9947"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/sheet/A-H-002",
+      "@type": "fima:Sheet",
+      "document": "https://example.org/fima/hus-h/doc/A-H-002",
+      "page": 2,
+      "section": "0–Y",
+      "fictional": true,
+      "fields": [
+        {
+          "label": "0 Sammansatta byggdelar",
+          "value": "Hus H representeras som en befintlig byggnad med bostäder, gemensamma ytor och eventuella personal- och teknikutrymmen. Exakt omfattning bestäms av IFC och inventering."
+        },
+        {
+          "label": "1 Grundkonstruktioner",
+          "value": "Demotyp: betongplatta på mark med underliggande isolering. Grundläggning, dränering och fuktskydd är inte inventerade."
+        },
+        {
+          "label": "2 Bärverk",
+          "value": "Demotyp: betongbjälklag och bärande väggar. Bjälklagszon i modellen är 220 mm; bärförmåga och konstruktionsuppbyggnad har inte kontrollerats."
+        },
+        {
+          "label": "4 Rumsbildande byggdelar",
+          "value": "Exempel på yttervägg: isolerad regelvägg med fasadbeklädnad. Exempel på innervägg: gipsskivor på regelstomme. Dörrar och fönster kopplas till respektive rum. Brand- och ljudklasser anges inte utan verifierade källor."
+        },
+        {
+          "label": "44 Ytskikt",
+          "value": "Ytskikt följer A-H-001. Väggytor kan ha egna beständiga FIMA-ID och länkas till tillhörande IFC-vägg eller rumsgräns."
+        },
+        {
+          "label": "46 Rumskompletteringar",
+          "value": "Fast inredning såsom garderober, köksskåp, hyllor och hygienutrustning dokumenteras där den förekommer. Antal och placering hämtas från inventering."
+        },
+        {
+          "label": "Y Märkning, kontroll och dokumentation",
+          "value": "Registrera objekt-ID, material, källa, revision och kontrollstatus. Saknade uppgifter markeras som okända. Driftinformation samordnas med EL, VS och ventilation."
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/0qnGHO4WzC79xX2QOZAvMe",
+      "@type": "bot:Space",
+      "name": "Vardagsrum",
+      "number": "APT-001-R01",
+      "globalId": "0qnGHO4WzC79xX2QOZAvMe",
+      "roomType": "TR-02",
+      "areaM2": 17.03,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-02"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-001-R01-E01",
+        "https://example.org/fima/hus-h/item/APT-001-R01-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-001-R01/1",
+        "https://example.org/fima/hus-h/side/APT-001-R01/2",
+        "https://example.org/fima/hus-h/side/APT-001-R01/3",
+        "https://example.org/fima/hus-h/side/APT-001-R01/4"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-001-R01-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/3EXPI3z8n1Ev_2aiz7VdkZ",
+      "@type": "bot:Space",
+      "name": "Sovrum",
+      "number": "APT-001-R02",
+      "globalId": "3EXPI3z8n1Ev_2aiz7VdkZ",
+      "roomType": "TR-01",
+      "areaM2": 14.08,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-01"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-001-R02-E01",
+        "https://example.org/fima/hus-h/item/APT-001-R02-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-001-R02/1",
+        "https://example.org/fima/hus-h/side/APT-001-R02/2",
+        "https://example.org/fima/hus-h/side/APT-001-R02/3",
+        "https://example.org/fima/hus-h/side/APT-001-R02/4",
+        "https://example.org/fima/hus-h/side/APT-001-R02/5"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-001-R02-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/0$flb2zpDEwOX2tmJbvADD",
+      "@type": "bot:Space",
+      "name": "Kök",
+      "number": "APT-001-R03",
+      "globalId": "0$flb2zpDEwOX2tmJbvADD",
+      "roomType": "TR-03",
+      "areaM2": 9.65,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-03"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-001-R03-E01",
+        "https://example.org/fima/hus-h/item/APT-001-R03-VS01",
+        "https://example.org/fima/hus-h/item/APT-001-R03-V01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-001-R03/1",
+        "https://example.org/fima/hus-h/side/APT-001-R03/2",
+        "https://example.org/fima/hus-h/side/APT-001-R03/3",
+        "https://example.org/fima/hus-h/side/APT-001-R03/4"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/3swKQDOALE0wfVIHtAlECo",
+      "@type": "bot:Space",
+      "name": "Badrum",
+      "number": "APT-001-R04",
+      "globalId": "3swKQDOALE0wfVIHtAlECo",
+      "roomType": "TR-04",
+      "areaM2": 3.85,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-04"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-001-R04-E01",
+        "https://example.org/fima/hus-h/item/APT-001-R04-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-001-R04/1",
+        "https://example.org/fima/hus-h/side/APT-001-R04/2",
+        "https://example.org/fima/hus-h/side/APT-001-R04/3",
+        "https://example.org/fima/hus-h/side/APT-001-R04/4"
+      ],
+      "heightInSpecMm": 2400,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-001-R04-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/3PviWspPj3a9OUCC_sDlhC",
+      "@type": "bot:Space",
+      "name": "Hall",
+      "number": "APT-001-R05",
+      "globalId": "3PviWspPj3a9OUCC_sDlhC",
+      "roomType": "TR-05",
+      "areaM2": 3.45,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-05"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-001-R05-E01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-001-R05/1",
+        "https://example.org/fima/hus-h/side/APT-001-R05/2",
+        "https://example.org/fima/hus-h/side/APT-001-R05/3",
+        "https://example.org/fima/hus-h/side/APT-001-R05/4"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-001-R05-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/1m7ikKFGvFPe1_XJs$o6yH",
+      "@type": "bot:Space",
+      "name": "Sovrum",
+      "number": "APT-002-R01",
+      "globalId": "1m7ikKFGvFPe1_XJs$o6yH",
+      "roomType": "TR-01",
+      "areaM2": 14.06,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-01"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-002-R01-E01",
+        "https://example.org/fima/hus-h/item/APT-002-R01-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-002-R01/1",
+        "https://example.org/fima/hus-h/side/APT-002-R01/2",
+        "https://example.org/fima/hus-h/side/APT-002-R01/3",
+        "https://example.org/fima/hus-h/side/APT-002-R01/4",
+        "https://example.org/fima/hus-h/side/APT-002-R01/5"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-002-R01-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/1m9_8v7oLCov5HEcMBmu42",
+      "@type": "bot:Space",
+      "name": "Vardagsrum",
+      "number": "APT-002-R02",
+      "globalId": "1m9_8v7oLCov5HEcMBmu42",
+      "roomType": "TR-02",
+      "areaM2": 16.4,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-02"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-002-R02-E01",
+        "https://example.org/fima/hus-h/item/APT-002-R02-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-002-R02/1",
+        "https://example.org/fima/hus-h/side/APT-002-R02/2",
+        "https://example.org/fima/hus-h/side/APT-002-R02/3",
+        "https://example.org/fima/hus-h/side/APT-002-R02/4",
+        "https://example.org/fima/hus-h/side/APT-002-R02/5",
+        "https://example.org/fima/hus-h/side/APT-002-R02/6"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-002-R02-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/0bLtcR2UHBegcgMH$GVSvM",
+      "@type": "bot:Space",
+      "name": "Kök",
+      "number": "APT-002-R03",
+      "globalId": "0bLtcR2UHBegcgMH$GVSvM",
+      "roomType": "TR-03",
+      "areaM2": 10.06,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-03"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-002-R03-E01",
+        "https://example.org/fima/hus-h/item/APT-002-R03-VS01",
+        "https://example.org/fima/hus-h/item/APT-002-R03-V01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-002-R03/1",
+        "https://example.org/fima/hus-h/side/APT-002-R03/2",
+        "https://example.org/fima/hus-h/side/APT-002-R03/3",
+        "https://example.org/fima/hus-h/side/APT-002-R03/4"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/3MeJrnAavFRwqWxIt7Ywhq",
+      "@type": "bot:Space",
+      "name": "Badrum",
+      "number": "APT-002-R04",
+      "globalId": "3MeJrnAavFRwqWxIt7Ywhq",
+      "roomType": "TR-04",
+      "areaM2": 3.73,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-04"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-002-R04-E01",
+        "https://example.org/fima/hus-h/item/APT-002-R04-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-002-R04/1",
+        "https://example.org/fima/hus-h/side/APT-002-R04/2",
+        "https://example.org/fima/hus-h/side/APT-002-R04/3",
+        "https://example.org/fima/hus-h/side/APT-002-R04/4"
+      ],
+      "heightInSpecMm": 2400,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-002-R04-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/0QS0033ODBRP0WioIYyVGb",
+      "@type": "bot:Space",
+      "name": "Hall",
+      "number": "APT-002-R05",
+      "globalId": "0QS0033ODBRP0WioIYyVGb",
+      "roomType": "TR-05",
+      "areaM2": 3.18,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-05"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-002-R05-E01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-002-R05/1",
+        "https://example.org/fima/hus-h/side/APT-002-R05/2",
+        "https://example.org/fima/hus-h/side/APT-002-R05/3",
+        "https://example.org/fima/hus-h/side/APT-002-R05/4",
+        "https://example.org/fima/hus-h/side/APT-002-R05/5",
+        "https://example.org/fima/hus-h/side/APT-002-R05/6"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-002-R05-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/1WJDhHlq50F8ZvyBiMp3dM",
+      "@type": "bot:Space",
+      "name": "Sovrum",
+      "number": "APT-003-R01",
+      "globalId": "1WJDhHlq50F8ZvyBiMp3dM",
+      "roomType": "TR-01",
+      "areaM2": 13.71,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-01",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-01"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-003-R01-E01",
+        "https://example.org/fima/hus-h/item/APT-003-R01-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-003-R01/1",
+        "https://example.org/fima/hus-h/side/APT-003-R01/2",
+        "https://example.org/fima/hus-h/side/APT-003-R01/3",
+        "https://example.org/fima/hus-h/side/APT-003-R01/4",
+        "https://example.org/fima/hus-h/side/APT-003-R01/5"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-003-R01-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/21Jy4gy_X4kQKjUvkFKdtr",
+      "@type": "bot:Space",
+      "name": "Vardagsrum",
+      "number": "APT-003-R02",
+      "globalId": "21Jy4gy_X4kQKjUvkFKdtr",
+      "roomType": "TR-02",
+      "areaM2": 17.31,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-02",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-02"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-003-R02-E01",
+        "https://example.org/fima/hus-h/item/APT-003-R02-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-003-R02/1",
+        "https://example.org/fima/hus-h/side/APT-003-R02/2",
+        "https://example.org/fima/hus-h/side/APT-003-R02/3",
+        "https://example.org/fima/hus-h/side/APT-003-R02/4",
+        "https://example.org/fima/hus-h/side/APT-003-R02/5",
+        "https://example.org/fima/hus-h/side/APT-003-R02/6",
+        "https://example.org/fima/hus-h/side/APT-003-R02/7",
+        "https://example.org/fima/hus-h/side/APT-003-R02/8"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-003-R02-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/1P_jivxvL1_fymN9RwRVwg",
+      "@type": "bot:Space",
+      "name": "Kök",
+      "number": "APT-003-R03",
+      "globalId": "1P_jivxvL1_fymN9RwRVwg",
+      "roomType": "TR-03",
+      "areaM2": 12.71,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-03",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-03"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-003-R03-E01",
+        "https://example.org/fima/hus-h/item/APT-003-R03-VS01",
+        "https://example.org/fima/hus-h/item/APT-003-R03-V01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-003-R03/1",
+        "https://example.org/fima/hus-h/side/APT-003-R03/2",
+        "https://example.org/fima/hus-h/side/APT-003-R03/3",
+        "https://example.org/fima/hus-h/side/APT-003-R03/4"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/3Z4c5J8WD2qAQszIZ8t6Hs",
+      "@type": "bot:Space",
+      "name": "Badrum",
+      "number": "APT-003-R04",
+      "globalId": "3Z4c5J8WD2qAQszIZ8t6Hs",
+      "roomType": "TR-04",
+      "areaM2": 6.12,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-04"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-003-R04-E01",
+        "https://example.org/fima/hus-h/item/APT-003-R04-VS01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-003-R04/1",
+        "https://example.org/fima/hus-h/side/APT-003-R04/2",
+        "https://example.org/fima/hus-h/side/APT-003-R04/3",
+        "https://example.org/fima/hus-h/side/APT-003-R04/4"
+      ],
+      "heightInSpecMm": 2400,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-003-R04-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/room/24aBjPBMT3LQ0MICuw3FwE",
+      "@type": "bot:Space",
+      "name": "Hall",
+      "number": "APT-003-R05",
+      "globalId": "24aBjPBMT3LQ0MICuw3FwE",
+      "roomType": "TR-05",
+      "areaM2": 2.85,
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/E-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-05",
+        "https://example.org/fima/hus-h/sheet/V-H-001/TR-05"
+      ],
+      "elements": [
+        "https://example.org/fima/hus-h/item/APT-003-R05-E01"
+      ],
+      "boundaries": [
+        "https://example.org/fima/hus-h/side/APT-003-R05/1",
+        "https://example.org/fima/hus-h/side/APT-003-R05/2",
+        "https://example.org/fima/hus-h/side/APT-003-R05/3",
+        "https://example.org/fima/hus-h/side/APT-003-R05/4"
+      ],
+      "heightInSpecMm": 2700,
+      "heightInModelMm": 2400,
+      "airFlow": "https://example.org/fima/hus-h/item/APT-003-R05-V01"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/apt/APT-001",
+      "@type": "bot:Zone",
+      "number": "APT-001",
+      "name": "2 RoK 56 m²",
+      "globalId": "2Xyzv0rYTEpAy3iete7Rd1",
+      "spaces": [
+        "https://example.org/fima/hus-h/room/0qnGHO4WzC79xX2QOZAvMe",
+        "https://example.org/fima/hus-h/room/3EXPI3z8n1Ev_2aiz7VdkZ",
+        "https://example.org/fima/hus-h/room/0$flb2zpDEwOX2tmJbvADD",
+        "https://example.org/fima/hus-h/room/3swKQDOALE0wfVIHtAlECo",
+        "https://example.org/fima/hus-h/room/3PviWspPj3a9OUCC_sDlhC"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/apt/APT-002",
+      "@type": "bot:Zone",
+      "number": "APT-002",
+      "name": "2 RoK 54 m²",
+      "globalId": "3MFYaOQFr2zfWuuFW7Zoy6",
+      "spaces": [
+        "https://example.org/fima/hus-h/room/1m7ikKFGvFPe1_XJs$o6yH",
+        "https://example.org/fima/hus-h/room/1m9_8v7oLCov5HEcMBmu42",
+        "https://example.org/fima/hus-h/room/0bLtcR2UHBegcgMH$GVSvM",
+        "https://example.org/fima/hus-h/room/3MeJrnAavFRwqWxIt7Ywhq",
+        "https://example.org/fima/hus-h/room/0QS0033ODBRP0WioIYyVGb"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/apt/APT-003",
+      "@type": "bot:Zone",
+      "number": "APT-003",
+      "name": "2 RoK 58 m²",
+      "globalId": "04OQ4vaavDl8YcH40hLRdQ",
+      "spaces": [
+        "https://example.org/fima/hus-h/room/1WJDhHlq50F8ZvyBiMp3dM",
+        "https://example.org/fima/hus-h/room/21Jy4gy_X4kQKjUvkFKdtr",
+        "https://example.org/fima/hus-h/room/1P_jivxvL1_fymN9RwRVwg",
+        "https://example.org/fima/hus-h/room/3Z4c5J8WD2qAQszIZ8t6Hs",
+        "https://example.org/fima/hus-h/room/24aBjPBMT3LQ0MICuw3FwE"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/plan-1",
+      "@type": "bot:Storey",
+      "name": "Plan 1",
+      "zones": [
+        "https://example.org/fima/hus-h/apt/APT-001",
+        "https://example.org/fima/hus-h/apt/APT-002",
+        "https://example.org/fima/hus-h/apt/APT-003"
+      ],
+      "spaces": [
+        "https://example.org/fima/hus-h/room/0qnGHO4WzC79xX2QOZAvMe",
+        "https://example.org/fima/hus-h/room/3EXPI3z8n1Ev_2aiz7VdkZ",
+        "https://example.org/fima/hus-h/room/0$flb2zpDEwOX2tmJbvADD",
+        "https://example.org/fima/hus-h/room/3swKQDOALE0wfVIHtAlECo",
+        "https://example.org/fima/hus-h/room/3PviWspPj3a9OUCC_sDlhC",
+        "https://example.org/fima/hus-h/room/1m7ikKFGvFPe1_XJs$o6yH",
+        "https://example.org/fima/hus-h/room/1m9_8v7oLCov5HEcMBmu42",
+        "https://example.org/fima/hus-h/room/0bLtcR2UHBegcgMH$GVSvM",
+        "https://example.org/fima/hus-h/room/3MeJrnAavFRwqWxIt7Ywhq",
+        "https://example.org/fima/hus-h/room/0QS0033ODBRP0WioIYyVGb",
+        "https://example.org/fima/hus-h/room/1WJDhHlq50F8ZvyBiMp3dM",
+        "https://example.org/fima/hus-h/room/21Jy4gy_X4kQKjUvkFKdtr",
+        "https://example.org/fima/hus-h/room/1P_jivxvL1_fymN9RwRVwg",
+        "https://example.org/fima/hus-h/room/3Z4c5J8WD2qAQszIZ8t6Hs",
+        "https://example.org/fima/hus-h/room/24aBjPBMT3LQ0MICuw3FwE"
+      ],
+      "references": [
+        "https://example.org/fima/lerhagen/A303-06",
+        "https://example.org/fima/lerhagen/A306-13"
+      ]
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/building",
+      "@type": "bot:Building",
+      "name": "Hus H",
+      "floor": [
+        "https://example.org/fima/hus-h/plan-1"
+      ],
+      "sheets": [
+        "https://example.org/fima/hus-h/sheet/A-H-002"
+      ],
+      "source": [
+        "https://example.org/fima/hus-h/ifc"
+      ]
+    }
+  ]
+}

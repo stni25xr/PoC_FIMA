@@ -1,0 +1,20 @@
+@prefix fima: <https://example.org/fima/terms/> .
+@prefix bot: <https://w3id.org/bot#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://example.org/fima/terms/> a owl:Ontology ; rdfs:label "FIMA för Hus H"@sv .
+fima:RoomBoundary a owl:Class ; rdfs:label "Beräknad rumsgräns"@sv .
+fima:Sheet a owl:Class ; rdfs:label "Beskrivningsblad"@sv .
+fima:Component a owl:Class ; rdfs:subClassOf bot:Element ; rdfs:label "Rumskomponent"@sv .
+fima:hasBoundary a owl:ObjectProperty ; rdfs:domain bot:Space ; rdfs:range fima:RoomBoundary .
+fima:describedBy a owl:ObjectProperty ; rdfs:range fima:Sheet .
+fima:hasSheet a owl:ObjectProperty ; rdfs:subPropertyOf fima:describedBy ; rdfs:range fima:Sheet .
+fima:page a owl:DatatypeProperty ; rdfs:range xsd:integer .
+fima:fictional a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+fima:AirFlow a owl:Class ; rdfs:label "Luftflöde"@sv .
+fima:airFlow a owl:ObjectProperty ; rdfs:domain bot:Space ; rdfs:range fima:AirFlow .
+fima:section a owl:DatatypeProperty ; rdfs:label "Källavsnitt"@sv .
+fima:roomType a owl:DatatypeProperty ; rdfs:label "Typrums-ID"@sv .

@@ -1,7 +1,40 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f8f7"><title>FIMA – Fastighetsinformation</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="topbar"><a href="#karta" class="brand" aria-label="FIMA startsida"><span class="brandmark">F<span>.</span></span><span>FIMA<small>FASTIGHETSINFORMATION</small></span></a><nav class="main-nav" aria-label="Huvudmeny"><a href="#karta" data-nav="karta">Fastigheter</a><a href="#ritningar" data-nav="ritningar">Ritningar</a><a href="#sok" data-nav="sok">Sök &amp; team</a></nav><span class="top-note"><span class="dot"></span> Koncept för dialog · Fiktiva data</span></header>
-<div class="app"><div class="page-tools"><button class="back-button" id="page-back" type="button"><span aria-hidden="true">‹</span> Tillbaka</button><nav class="breadcrumbs" aria-label="Du är här"><a href="#karta">Fastigheter</a><span id="building-sep">/</span><a href="#byggnad" id="crumb-building">Solgläntans äldreboende</a><span id="crumb-sep">/</span><strong id="crumb-room"></strong></nav></div><main id="content"></main></div>
-<dialog id="building-choice" aria-labelledby="choice-title"><div class="dialog-head"><div><span class="eyebrow">FIKTIVT EXEMPEL</span><h2 id="choice-title">Vad vill du utforska?</h2></div><button class="icon-btn" id="close-choice" aria-label="Stäng">×</button></div><p class="choice-intro">Öppna ett fiktivt exempel med ritningar eller rum. Exemplet är inte kopplat till byggnaden du valde på kartan.</p><div class="choice-list"><a class="choice-option" href="#ritningar"><span class="choice-icon" aria-hidden="true">▤</span><span><strong>Ritningar och planer</strong><small>Se och filtrera byggnadens ritningar.</small></span></a><a class="choice-option" href="#byggnad"><span class="choice-icon" aria-hidden="true">▦</span><span><strong>Utforska rum</strong><small>Öppna 3D-modellen och välj ett rum.</small></span></a></div></dialog>
-<dialog id="preview"><div class="dialog-head"><div><span class="eyebrow">DOKUMENTFÖRHANDSVISNING</span><h2 id="preview-title"></h2></div><button class="icon-btn" id="close-preview" aria-label="Stäng förhandsvisning">×</button></div><div id="preview-content"></div></dialog>
-<script type="module" src="app.js"></script></body></html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>FIMA – Fastighetsinformation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#byggnad" class="brand" aria-label="FIMA startsida">
+    <svg viewBox="0 0 42 44" width="38" height="40" aria-hidden="true"><path fill="#147668" d="M2 11 21 1l19 10-19 10z"/><path fill="#123d3b" d="M2 15 19 24v18L2 33z"/><path fill="#48b99a" d="m23 24 17-9v8l-17 9z"/><path fill="#188c7e" d="m23 35 11-6v8l-11 6z"/></svg>FIMA
+  </a>
+  <nav class="main-nav" aria-label="Huvudmeny">
+    <a href="#karta" data-nav="karta" data-icon="map">Fastigheter</a>
+    <a href="#byggnad" data-nav="byggnad" data-icon="cube">Byggnad</a>
+    <a href="#ritningar" data-nav="ritningar" data-icon="files">Dokument och Ritningar</a>
+    <a href="#sok" data-nav="sok" data-icon="users">Sök &amp; team</a>
+  </nav>
+  <div class="top-note"><button id="guide-open" type="button" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.6 12 14m0 3v.2"/></svg> Guide</button><span class="demo">Demomiljö</span><span class="user">NS</span></div>
+</header>
+<div class="app">
+  <div class="page-tools">
+    <button class="back-button" id="page-back" type="button"><span aria-hidden="true">‹</span> Tillbaka</button>
+    <nav class="breadcrumbs" aria-label="Du är här"><a href="#karta">Fastigheter</a><span id="building-sep">/</span><a href="#byggnad" id="crumb-building">Solgläntans äldreboende</a><span id="crumb-sep">/</span><strong id="crumb-room"></strong></nav>
+  </div>
+  <main id="content"></main>
+</div>
+<dialog id="preview" aria-labelledby="preview-title">
+  <div class="dialog-head"><div><span class="eyebrow">DOKUMENTFÖRHANDSVISNING</span><h2 id="preview-title"></h2></div><button class="icon-btn" id="close-preview" aria-label="Stäng förhandsvisning">×</button></div>
+  <div id="preview-content"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-title"></dialog>
+<script type="module" src="guide.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>

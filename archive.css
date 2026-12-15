@@ -1,0 +1,83 @@
+/* One line per document, including on narrow screens. */
+.app:has(.catalogue:not(.room-documents)){max-width:1800px;padding:0 clamp(16px,3vw,54px) 24px}
+.app:has(.catalogue:not(.room-documents)) .page-tools{min-height:54px;margin-bottom:1px}
+.catalogue{min-width:0;--line:#dce7e3;--soft:#eef5f2}
+.catalog-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.catalog-title h1{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.035em}
+.doc-count{background:#e2f1e9;color:#216453;font-size:14px;padding:5px 10px;border-radius:20px;font-variant-numeric:tabular-nums}
+.filter-strip{display:grid;grid-template-columns:minmax(232px,2fr) repeat(4,minmax(140px,1fr)) auto;gap:8px;align-items:center;margin-bottom:13px}
+.catalog-search,.filter-strip select,.clear-filters,.doc-pages button{display:flex;align-items:center;background:white;border:1px solid #d3e1dc;color:#214843;font:inherit;font-size:14px;border-radius:8px;height:40px;padding:0 12px;min-width:0}
+.catalog-search{gap:9px;color:#53716a}
+.catalog-search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #12806c26}
+.catalog-search input{font:inherit;width:100%;min-width:0;border:0;outline:none;color:var(--ink)}
+.catalog-search input::placeholder{color:#5d736e}
+.filter-strip select{appearance:none;cursor:pointer;background:white url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2346615c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center no-repeat;padding-right:30px;text-overflow:ellipsis}
+.filter-strip select:has(option:checked:not([value=""])){border-color:#6eaf9d;background-color:#e6f4ef;color:#076959}
+.clear-filters,.doc-pages button{font-weight:600;justify-content:center}
+.clear-filters:disabled,.doc-pages button:disabled{opacity:.55;cursor:default}
+.clear-filters:enabled:hover,.doc-pages button:enabled:hover{background:#e0f0eb}
+.doc-scroll{max-height:max(230px,calc(100dvh - 284px));overflow:auto;border:1px solid var(--line);border-radius:11px;background:white}
+.doc-grid{border-spacing:0;border-collapse:separate;width:100%;min-width:1120px;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+.doc-grid :is(td,th){height:39px;padding:0 12px;vertical-align:middle;border:0;border-bottom:1px solid #e4ede9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:none;line-height:1.3;text-align:left;background:#fff;color:#344f4c}
+.doc-grid th{position:sticky;top:0;z-index:2;background:#e8f1ed;border-color:#ccddd6;font-weight:600;letter-spacing:normal;text-transform:none;font-size:14px;color:#274d46}
+.doc-grid th[data-key=name]{width:17%}
+.doc-grid th[data-key=format]{width:7%}
+.doc-grid th[data-key=project]{width:14%}
+.doc-grid th[data-key=discipline]{width:10%}
+.doc-grid th[data-key=room]{width:12%}
+.doc-grid th[data-key=date]{width:10%}
+.doc-grid th[data-key=revision]{width:6%}
+.doc-grid th button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;width:100%;height:100%;font:inherit}
+.doc-grid th button::after{content:'';border:4px solid transparent;border-bottom:0;border-top:5px solid currentColor;opacity:0}
+.doc-grid th:hover button::after{opacity:.45}
+.doc-grid th[aria-sort] button::after{opacity:1;color:#078270}
+.doc-grid th[aria-sort=ascending] button::after{transform:rotate(180deg)}
+.doc-grid th button:focus-visible{outline-offset:-3px}
+.doc-grid tr:last-child td{border-bottom:0}
+.doc-grid tr:hover td,.doc-grid tr:focus-within td{background:#eff9f5}
+.doc-grid th:first-child,.doc-grid td:first-child:not(.no-docs){position:sticky;left:0;z-index:1;box-shadow:1px 0 #deebe5}
+.doc-grid th:first-child{z-index:3}
+.doc-grid .doc-open{display:block;color:#076858;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;width:100%;text-overflow:ellipsis}
+.doc-grid .format-code{font-size:12px;display:inline-block;border-radius:4px;font-weight:650;line-height:21px;padding:0 7px;color:#695282;background:#f1ebf8}
+.format-code[data-format=PDF]{background:#fcece8;color:#a74130}
+.format-code[data-format=Word]{background:#e7f0ff;color:#315d9f}
+.format-code[data-format=Excel]{background:#e0f2e7;color:#216443}
+.doc-grid .no-docs{font-size:15px;height:64px;color:#566d68;font-weight:400}
+.doc-pages{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:10px;font-size:14px}
+.doc-pages button{height:34px}
+.file-location{overflow-wrap:anywhere;font-size:14px;color:#536e66;margin:0 0 12px}
+.summary-text{white-space:pre-line}
+.room-documents{margin-top:24px}
+.room-documents .doc-scroll{max-height:360px}
+.room-documents .doc-grid{min-width:860px}
+.room-documents .doc-grid th[data-key=name]{width:24%}
+.room-documents .doc-grid th[data-key=discipline]{width:15%}
+.room-documents .doc-grid th[data-key=date]{width:13%}
+.room-documents .doc-grid th[data-key=format]{width:10%}
+.room-documents .doc-grid th[data-key=revision]{width:9%}
+.room-documents .filter-strip{grid-template-columns:2fr 1fr 1fr auto}
+@media(max-width:1060px){
+ .filter-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .catalog-search{grid-column:span 3}
+ .clear-filters{grid-row:1;grid-column:4}
+ .doc-scroll{max-height:calc(100dvh - 335px)}
+ .room-documents .filter-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .room-documents select{grid-column:span 2}
+}
+@media(max-width:740px){
+ .main-nav a,.main-nav a.active{font-size:clamp(12px,3.3vw,14px)}
+ .main-nav a svg{display:none}
+ .main-nav{gap:10px}
+ .catalog-title{gap:8px;margin-bottom:12px}
+ .catalog-title h1{font-size:21px}
+ .doc-count{font-size:12px;padding:4px 7px}
+ .filter-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .filter-strip select{grid-column:span 2}
+ .filter-strip input{font-size:16px}
+ .doc-scroll{max-height:max(220px,calc(100dvh - 425px))}
+ .doc-grid th[data-key=name],.room-documents .doc-grid th[data-key=name]{width:166px}
+ .doc-grid :is(td,th){padding:0 8px}
+ .doc-grid td.no-docs{white-space:normal;width:280px}
+ .doc-pages{justify-content:space-between;gap:6px}
+ .doc-pages button{padding:0 8px}
+}
