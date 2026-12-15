@@ -121,3 +121,32 @@ test('Room document groups start collapsed and retain all document links on both
     assert.ok(groups[1][2].includes(o.floor));
   }
 });
+
+test('Focus links preserve object identity and restrict evidence to the selected node',async()=>{
+  const {focusData,selectionParams,resolveSelection}=await import('../focus.js');
+  for(const object of [...model.zones,...model.spaces]){
+    const read=pick=>{
+      const q=selectionParams({object,...pick},true);
+      const face=resolveSelection(model,graph,new URLSearchParams(q.toString()));
+      assert.equal(face.object,object);
+      assert.equal(face.side,pick.side);
+      assert.equal(face.component,pick.component??null);
+      const d=focusData(graph,face);
+      assert.ok(d.tech.every(([k,v])=>v));
+      assert.equal(d.docs.length,new Set(d.docs.map(x=>x.name)).size);
+      return d;
+    };
+    const d=read({});
+    assert.equal(d.docs.length,object.zone?4:8);
+    for(const item of d.items){
+      const f=read({component:item.number});
+      assert.equal(f.docs.length,1);
+      assert.equal(f.docs[0].discipline,item.discipline);
+    }
+    for(const side of object.surfaces||[]){
+      const f=read({side});
+      assert.equal(f.guid,side.guid);
+      assert.equal(f.docs.length,side.virtual?1:2);
+    }
+  }
+});

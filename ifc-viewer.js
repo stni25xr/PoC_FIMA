@@ -1,3 +1,4 @@
+import {selectionParams,resolveSelection} from './focus.js';
 import {graphPanel} from './knowledge.js?v=groups1';
 import {icon} from './gis.js';
 import {loadHusH,ifcUrl} from './ifc-data.js';
@@ -27,6 +28,7 @@ function inspector({object:o,side,component},isolate,graph){
   const summary=o.zone?[['Antal rum',o.spaces.length]]:[['Lägenhet',o.apartment],['Modellarea',unit(o.props.GeometryArea_m2,'m²')],['Rumshöjd',unit(o.height,'m')]];
   return `<button class="ifc-back">‹ &nbsp; Till rumslistan</button>
     <div class="ifc-code">${esc(o.floor)} · ${esc(o.code)}</div><h2>${esc(o.label)}</h2>
+    <a class="focus-open" href="#fokus?${esc(selectionParams({object:o,side,component},!!isolate).toString())}">${icon('files',17)} Öppna fokusvy</a>
     <button class="ifc-focus">${icon(isolate?'layers':'center',17)} ${isolate?'Visa hela planet':o.zone?'Isolera lägenhet':'Isolera rum'}</button>
     ${side?`<section class="ifc-face"><strong>Sidoyta ${side.index+1} · ${o.zone?'Lägenhetsgräns':side.virtual?'Virtuell gräns':'Tolkad väggyta'}</strong>
       ${rows([['Längd',unit(side.length,'m')],['Höjd',unit(o.height,'m')],['Yta',unit(side.area,'m²')]])}
@@ -107,7 +109,8 @@ export function husViewer(main,params,graph,showDoc){
   function keyboard(e){if(e.key==='Escape'&&selection&&!document.querySelector('dialog[open]'))pick(null)}
   async function mount(){
     const house=await loadHusH();
-    const initial=house.spaces.find(s=>s.guid===params.get('room'));
+    const restored=resolveSelection(house,graph,params);
+    const initial=restored?.object;
     const model=house.floors.find(f=>f.floor===(initial?.floor||'Plan '+params.get('plan')))||house.floors[0];
     if(disposed)return;
     $('#current-floor').textContent=model.floor;
@@ -115,7 +118,10 @@ export function husViewer(main,params,graph,showDoc){
     list.innerHTML=tree(model);
     scene=createIfcScene(canvas,model,pick,hover);
 
-    if(initial)pick({object:initial});
+    if(initial){
+      if(params.has('isolera')){isolate=initial;scene.isolate(initial)}
+      pick(restored);
+    }
     list.onclick=e=>{
       const id=e.target.closest('[data-object]')?.dataset.object;
       if(id)pick({object:[...model.spaces,...model.zones].find(o=>o.id===id)});

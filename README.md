@@ -58,3 +58,9 @@ Välj ett rum, en sidoyta eller en fiktiv komponent i rumspanelen. Rummets fyra 
 [Grafen](data/hus-h/graph.jsonld) använder BOT för byggnad, plan, zoner, rum och komponenter. [Ontologin](data/hus-h/ontology.ttl) definierar FIMA:s tillägg. Varje rum kopplas via IFC GlobalId till en resurs med sidreferenser. Komponenterna är fiktiva och har lokala ID:n. Väggtexterna gäller rummets ytskikt. Varje sidoyta har ett eget GlobalId i IFC-filen.
 
 Kör `python3 scripts/hus.py` med Node 24 och PyMuPDF för att läsa de fem fiktiva PDF-handlingarna för Hus H, revision 00, och uppdatera grafen. PDF-filerna förblir oförändrade. Skriptet kontrollerar rummen och sidoytorna mot FIMA_Rum.csv och FIMA_Vaggytor.csv. TR-01 till TR-05 gäller för 30 rum. De fyra klädkamrarna saknar eget typrum. TR-06 Förråd visas därför som ett förslag med provisionalType=true. Badrummen har höjden 2 400 mm och övriga rum 2 700 mm.
+
+## Fokusvy
+
+Välj ett rum, en lägenhet, en rumsyta eller en komponent i Hus H och klicka på **Öppna fokusvy**. **Visa i modellen** återgår till det valda objektet i samma flik. Länken till fokusvyn kan delas.
+
+Rummet visar fem beskrivningar, två planritningar och IFC-modellen. Komponenter och luftflöden visar sitt källavsnitt. Tolkade väggytor visar rumsbeskrivning och IFC, virtuella gränser endast IFC. Tekniska exempel från PDF är fiktiva.

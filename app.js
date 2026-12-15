@@ -1,9 +1,11 @@
+import {renderFocus,resolveSelection} from './focus.js';
+import {loadHusH} from './ifc-data.js';
 import {createGIS,icon} from './gis.js?v=ac35f4e';
 import {readGraph} from './linked.js';
 import {archiveView, roomDocuments} from './archive.js';
 import {showSpec} from './knowledge.js?v=groups1';
 import {showSheet} from './sheet.js?v=ac35f4e';
-import {husViewer} from './ifc-viewer.js?v=groups1';
+import {husViewer} from './ifc-viewer.js?v=focus1';
 import {explore} from './explore.js';
 const {graph,rooms,catalogRooms,levels,documents}=await readGraph().catch(error=>{
  document.querySelector('#content').textContent='Rumsregistret kunde inte öppnas. Ladda om sidan eller starta via webbservern.';
@@ -13,10 +15,29 @@ const main=document.querySelector('#content'), crumbBuilding=document.querySelec
 let selected='bedroom', scene=null;
 const demoTeamsMessages=[];
 const building = {number:'1001', name:'Solgläntans äldreboende', manager:'Anna Andersson', email:'anna.andersson@example.com', phone:'010-000 00 00'};
+const husModel=await loadHusH().catch(()=>null);
 let currentRoute=null;const routeHistory=[];let backNavigation=false;
 const backButton=document.querySelector('#page-back');
-backButton.addEventListener('click',()=>{let target=routeHistory.pop();if(!target){const view=(location.hash.slice(1).split('/')[0]||'karta');target=view==='rum'?'#byggnad/'+rooms[selected].floorId:view==='byggnad'&&location.hash.includes('/')?'#byggnad':view==='karta'?null:'#karta'}if(target){backNavigation=true;location.hash=target}});
-function route(){const nextRoute=location.hash||'#karta';if(currentRoute && currentRoute!==nextRoute){if(backNavigation)backNavigation=false;else if(routeHistory[routeHistory.length-1]===nextRoute)routeHistory.pop();else routeHistory.push(currentRoute)}else backNavigation=false;currentRoute=nextRoute;let parts=location.hash.slice(1).split('?')[0].split('/'), view=parts[0]||'karta';backButton.disabled=view==='karta'&&!routeHistory.length;if(!['karta','byggnad','rum','sok','ritningar'].includes(view))view='karta';if(view==='rum' && Object.hasOwn(rooms,parts[1]))selected=parts[1];const isIFC=view==='byggnad'&&!parts[1];crumbBuilding.textContent=isIFC?'Hus H':'Solgläntans äldreboende';crumbBuilding.href=view==='rum'?'#byggnad/'+rooms[selected].floorId:isIFC?'#byggnad':'#byggnad/demo';crumbBuilding.style.display=['karta','sok','ritningar'].includes(view)?'none':'';document.querySelector('#building-sep').style.display=crumbBuilding.style.display;crumbSep.style.display=view==='rum'?'':'none';crumbRoom.textContent=view==='rum'?`${rooms[selected].number} ${rooms[selected].name}`:'';document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===(view==='rum'?'byggnad':view);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(scene){scene.destroy();scene=null}document.body.classList.toggle('map-page',view==='karta'); if(view==='karta')mapView();else if(view==='byggnad')buildingView(parts[1]);else if(view==='sok')searchView();else if(view==='ritningar')archiveView(main,documents,catalogRooms,showDoc,parts[1]);else roomView();window.scrollTo(0,0)}
+// Keep the selected object as the return destination for both Back controls.
+main.addEventListener('click',event=>{
+ const link=event.target.closest('.focus-open');
+ if(!link||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+ currentRoute=link.hash.replace('#fokus?', '#byggnad?');
+ history.replaceState(null,'',currentRoute);
+});
+backButton.addEventListener('click',()=>{let target=routeHistory.pop();if(!target){const view=(location.hash.slice(1).split('/')[0]||'karta');target=view.startsWith('fokus?')?'#byggnad?'+location.hash.split('?')[1]:view==='rum'?'#byggnad/'+rooms[selected].floorId:view==='byggnad'&&location.hash.includes('/')?'#byggnad':view==='karta'?null:'#karta'}if(target){backNavigation=true;location.hash=target}});
+function route(){const nextRoute=location.hash||'#karta';if(currentRoute && currentRoute!==nextRoute){if(backNavigation)backNavigation=false;else if(routeHistory[routeHistory.length-1]===nextRoute)routeHistory.pop();else routeHistory.push(currentRoute)}else backNavigation=false;currentRoute=nextRoute;let parts=location.hash.slice(1).split('?')[0].split('/'), view=parts[0]||'karta';backButton.disabled=view==='karta'&&!routeHistory.length;if(!['karta','byggnad','rum','sok','ritningar','fokus'].includes(view))view='karta';if(view==='rum' && Object.hasOwn(rooms,parts[1]))selected=parts[1];const isIFC=view==='fokus'||view==='byggnad'&&!parts[1];crumbBuilding.textContent=isIFC?'Hus H':'Solgläntans äldreboende';crumbBuilding.href=view==='rum'?'#byggnad/'+rooms[selected].floorId:isIFC?'#byggnad':'#byggnad/demo';crumbBuilding.style.display=['karta','sok','ritningar'].includes(view)?'none':'';document.querySelector('#building-sep').style.display=crumbBuilding.style.display;crumbSep.style.display=view==='rum'?'':'none';crumbRoom.textContent=view==='rum'?`${rooms[selected].number} ${rooms[selected].name}`:'';document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===(['rum','fokus'].includes(view)?'byggnad':view);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(scene){scene.destroy();scene=null}document.body.classList.toggle('map-page',view==='karta'); if(view==='karta')mapView();else if(view==='fokus')focusView();else if(view==='byggnad')buildingView(parts[1]);else if(view==='sok')searchView();else if(view==='ritningar')archiveView(main,documents,catalogRooms,showDoc,parts[1]);else roomView();window.scrollTo(0,0)}
+function focusView(){
+ const q=new URLSearchParams(location.hash.split('?')[1]);
+ const face=resolveSelection(husModel,graph,q);
+ if(!face){
+   main.innerHTML='<p>Objektet hittades inte i Hus H.</p><a class="secondary" href="#byggnad">Välj rum i modellen</a>';
+   return;
+ }
+ crumbBuilding.href='#byggnad?plan='+face.object.props.Level;
+ crumbSep.style.display='';
+ crumbRoom.textContent=renderFocus(main,graph,face,catalogRooms,showDoc,q);
+}
 function mapView(){scene=createGIS(main)}
 function buildingView(level){
  scene=level?explore(main,levels,level,documents,showDoc):husViewer(main,new URLSearchParams(location.hash.split('?')[1]),graph,showDoc);

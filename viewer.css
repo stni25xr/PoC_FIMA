@@ -233,3 +233,16 @@
 .kg-docs[open]>summary{color:#087667}
 .kg-docs>summary:focus-visible{outline:2px solid #087667;outline-offset:-2px}
 .kg-docs[open]{padding-bottom:6px}
+.focus-open{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #9fcac0;background:#f0f9f6;color:#08695d;border-radius:7px;font-size:14px;font-weight:650;padding:9px;margin:9px 0 6px}
+.focus-open:hover{background:#dff2ec}
+.focus-page h1 span{color:#829e95;font-weight:500;font-size:.78em;overflow-wrap:anywhere}
+.focus-actions{display:flex;flex-wrap:wrap;gap:8px}
+.focus-page .card{min-width:0;overflow-wrap:anywhere}
+.focus-page .status-row small{color:#45645b;font-size:13px;line-height:1.55}
+.focus-page .status{color:#146b5d}
+.focus-page .status.missing{color:#996722}
+.focus-id{margin-top:18px;font-size:13px;color:#526965}
+.focus-id summary{cursor:pointer}
+.focus-select{display:flex;align-items:center;gap:12px;margin-top:18px;color:#28584d;font-size:14px;font-weight:600}
+.focus-select select{min-width:0;flex:1;background:white;color:inherit;padding:8px;border:1px solid #b1d1c9;border-radius:7px;font:inherit}
+@media(max-width:600px){.focus-actions .secondary{padding:10px;font-size:13px}.focus-page .details{gap:14px}}
