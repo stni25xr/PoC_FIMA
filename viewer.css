@@ -223,3 +223,6 @@
 .surface-select{display:block;font-size:12px;font-weight:600;margin:10px 0}
 .surface-select select{display:block;margin-top:5px;width:100%;padding:8px;border:1px solid #b1d1c9;border-radius:7px;background:white;color:#16594f}
 .ifc-face small{overflow-wrap:anywhere}
+#pdf-reader{width:96vw;max-width:1450px;max-height:96dvh;padding:14px}
+#pdf-reader .dialog-head{margin:0 0 10px}
+#pdf-reader .pdf-frame{display:block;height:calc(96dvh - 100px);margin:0}

@@ -68,7 +68,7 @@ export function graphPanel(graph,o,side,component){
 }
 export function showSpec(modal,d,rooms){
   const content=modal.querySelector('#preview-content');
-  content.innerHTML='<div class="spec-top"><b>Fiktivt exempel</b><select aria-label="Välj rum"></select></div><div class="spec-body"></div><a class="primary" target="_blank" rel="noopener">Öppna PDF</a>';
+  content.innerHTML='<div class="spec-top"><b>Fiktivt exempel</b><select aria-label="Välj rum"></select></div><div class="spec-body"></div><a class="primary" data-read-pdf>Öppna PDF</a>';
   const list=content.querySelector('select'),body=content.querySelector('.spec-body'),a=content.querySelector('a');
   for(const {key,sheet} of d.entries)list.add(new Option(d.scope==='Hela huset'?'Hela huset':rooms[key].number+' · '+rooms[key].name,key));
   list.hidden=d.scope==='Hela huset';

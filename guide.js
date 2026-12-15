@@ -19,11 +19,11 @@ function launch(){
      <section>
       <h3 aria-live="polite"></h3>
       <div class="guide-video"><video controls playsinline preload="metadata"></video>
-       <div class="offline" hidden>Videon kunde inte laddas här. <a href="${original}" target="_blank" rel="noopener noreferrer">Öppna originalguiden</a></div>
+       <div class="offline" hidden>Videon kunde inte laddas här. <a href="${original}" rel="noopener noreferrer">Öppna originalguiden</a></div>
       </div>
       <div class="guide-actions"><label><input type="checkbox"> Spela nästa automatiskt</label>
       <button class="secondary nextclip">Nästa avsnitt</button></div>
-      <p class="source-note">Filmer från <a href="${original}" target="_blank" rel="noopener noreferrer">NCC Field · StreamBIM</a>. Vissa funktioner finns bara i StreamBIM.</p>
+      <p class="source-note">Filmer från <a href="${original}" rel="noopener noreferrer">NCC Field · StreamBIM</a>. Vissa funktioner finns bara i StreamBIM.</p>
      </section>
    </div>
    <div class="quick-start"><strong>I FIMA</strong> Klicka på ett rum eller en sidoyta i Hus H. Välj Isolera rum för att se alla sidor. <a href="#byggnad">Utforska byggnaden</a></div>`;

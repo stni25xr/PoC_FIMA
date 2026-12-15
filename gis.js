@@ -199,8 +199,8 @@ export function createGIS(main){
    <h1></h1><p class="place">${icon('pin',16)} Öxnehaga, Jönköping</p>
    <dl><div><dt>Byggnads-ID</dt><dd>${obj.id}</dd></div><div><dt>Byggnadshöjd</dt><dd>${p.b_Hight_m?Number(p.b_Hight_m).toLocaleString('sv')+' m':'Saknas'}</dd></div>
    <div><dt>Markarea</dt><dd>${Math.round(p.geom_Area).toLocaleString('sv')} m²</dd></div></dl>
-   <a class="primary" href="#byggnad" target="_blank" rel="noopener">${icon('cube')} Öppna 3D-modell</a>
-   <small>Öppnar Hus H som separat IFC-exempel i en ny flik.</small>`;
+   <a class="primary" href="#byggnad" rel="noopener">${icon('cube')} Öppna 3D-modell</a>
+   <small>Visar Hus H som separat IFC-exempel.</small>`;
   card.querySelector('h1').textContent=name(obj);
   $('#dismiss').onclick=()=>choose(null);
   if(move)center();else redraw();

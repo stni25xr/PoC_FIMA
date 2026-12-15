@@ -14,7 +14,7 @@ export function showSheet(modal,doc,initialPlan){
     <div class="sheet-tools">
       <div class="sheet-views"><button>Hela bladet</button>${plans?'<button>Plan 1</button><button>Plan 2</button>':''}</div>
       <div class="sheet-zoom"><button aria-label="Zooma ut">${icon('minus',17)}</button><button aria-label="Zooma in">${icon('plus',17)}</button></div>
-      <a target="_blank" rel="noopener">Öppna PDF</a>
+      <a data-read-pdf>Öppna PDF</a>
     </div>
     <div class="sheet-area" tabindex="0" aria-label="Förhandsvisning. Dra eller använd piltangenter för att panorera."><span role="status">Läser ritningen …</span><img draggable="false"></div>
     <div class="sheet-details"></div>`;
