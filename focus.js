@@ -1,3 +1,5 @@
+import {createIfcScene} from './ifc-render.js?v=focus9';
+import {icon} from './gis.js';
 import {roomDocuments} from './archive.js';
 
 const esc=v=>String(v??'Saknas').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -45,8 +47,9 @@ export function focusData(graph,face){
     tech:[...installations.map(l=>[l.doc.discipline,l.sheet.fields[0].value,l.doc.number]),['Väggar',field('Väggar'),'A-H-001'],['Golv',field('Golv'),'A-H-001']]};
 }
 
-export function renderFocus(main,graph,face,rooms,showDoc,q){
+export function renderFocus(main,graph,face,rooms,showDoc,q,model){
   const d=focusData(graph,face),o=face.object;
+  const fixture=face.component&&d.items.find(i=>i.number===face.component)?.fixture;
   const modelHref='#byggnad?'+q;
   const roomLink=object=>'#fokus?'+selectionParams({object});
   const options=o.zone?o.spaces.map(s=>[roomLink(s),s.label+' · '+s.code.slice(-3)]):
@@ -60,6 +63,14 @@ export function renderFocus(main,graph,face,rooms,showDoc,q){
     <div class="focus-actions"><a class="secondary" href="${esc(modelHref)}">Visa i modellen</a>
     <a class="secondary" href="#byggnad?plan=${o.props.Level}">Välj annat rum</a></div></div>
     <div class="content-grid">
+    <section class="focus-model card" aria-label="Isolerad 3D-vy">
+      <header><span class="eyebrow">${icon('cube',16)} ${o.zone?'Lägenhet':esc(o.label)} · 3D</span>
+      ${fixture?'<button class="focus-alone" aria-pressed="false">Isolera komponent</button>':''}</header>
+      <canvas aria-label="Isolerad 3D-vy av ${esc(o.label)}. Välj objekt i listan Visa i fokus."></canvas>
+      <footer><small>Dra för att rotera</small><div>
+      ${[['minus','Zooma ut'],['plus','Zooma in'],['center','Återställ vy']].map(([key,title])=>`<button data-camera="${key}" aria-label="${title}" title="${title}">${icon(key,17)}</button>`).join('')}
+      </div></footer>
+    </section>
     <section class="card"><span class="eyebrow">Objektinformation</span><h2>${esc(d.about)}</h2>
       <div class="details">${d.facts.map(([k,v])=>`<div class="detail"><label>${esc(k)}</label><strong>${esc(v)}</strong></div>`).join('')}</div>
       ${d.guid?`<details class="focus-id"><summary>IFC GlobalId</summary><code>${esc(d.guid)}</code></details>`:''}
@@ -74,5 +85,28 @@ export function renderFocus(main,graph,face,rooms,showDoc,q){
     <section class="room-documents"></section></article>`;
   main.querySelector('.focus-select select').onchange=e=>{if(e.target.value)location.hash=e.target.value+(q.has("isolera")?"&isolera=1":"")};
   roomDocuments(main.querySelector('.room-documents'),d.docs,rooms,doc=>showDoc({...doc,showFloor:o.floor,selectedRoom:o.zone?null:'ifc-'+o.guid}));
-  return d.title+' · '+d.code;
+  const panel=main.querySelector('.focus-model');
+  const canvas=panel.querySelector('canvas');
+  const floor=model.floors.find(f=>f.floor===o.floor);
+  function choose(hit){
+    if(!hit||hit.object.zone)return;
+    const dest='#fokus?'+selectionParams(hit);
+    if(dest!==selected)location.hash=dest+(q.has('isolera')?'&isolera=1':'');
+  }
+  const viewer=createIfcScene(canvas,floor,choose,hit=>{
+    canvas.title=hit?.name||hit?.side?.code||hit?.object.label||'';
+  },graph,{compact:true});
+  viewer.isolate(o);
+  viewer.select(face);
+  const toggle=panel.querySelector('.focus-alone');
+  if(toggle)toggle.onclick=()=>{
+    const alone=toggle.getAttribute('aria-pressed')!=='true';
+    toggle.setAttribute('aria-pressed',String(alone));
+    toggle.textContent=alone?'Visa i rummet':'Isolera komponent';
+    viewer.onlyFixture(alone);
+  };
+  panel.querySelector('[data-camera=plus]').onclick=()=>viewer.zoom(1.25);
+  panel.querySelector('[data-camera=minus]').onclick=()=>viewer.zoom(.8);
+  panel.querySelector('[data-camera=center]').onclick=viewer.reset;
+  return {title:d.title+' · '+d.code,destroy:viewer.destroy};
 }

@@ -1,4 +1,4 @@
-import {bathroom} from './bathroom.js';
+import {bathroom,layout} from './bathroom.js?v=focus9';
 import {sides} from './ifc-data.js';
 
 // Orthographic projection. The storey is drawn independently. Top faces
@@ -27,7 +27,8 @@ const palette=[
   ['#adcce3','#84aecb','#6286a6','#435f78'],
   ['#e8c99a','#d2aa78','#b18356','#825f39']
 ];
-export function createIfcScene(canvas,model,onPick,onHover,graph){
+export function createIfcScene(canvas,model,onPick,onHover,graph,{compact=false}={}){
+  let alone=false;
   const ctx=canvas.getContext('2d');
   const tones=new Map(model.zones.map((zone,i)=>[zone.code,palette[i%3]]));
   let selection=null,hover=null,mode='3d',isolate=null,drag=null,faces=[],pending=0;
@@ -45,10 +46,18 @@ export function createIfcScene(canvas,model,onPick,onHover,graph){
     const flat=mode==='2d',a=flat?1:Math.cos(yaw),b=flat?0:Math.sin(yaw);
     const rise=flat?0:Math.cos(pitch),tilt=flat?1:Math.sin(pitch);
     const project=([x,y],z)=>[a*x+b*y,(b*x-a*y)*tilt-z*rise,b*x-a*y];
-    const corners=[...zones,...rooms].flatMap(o=>o.points.flatMap(p=>[project(p,o.elevation),project(p,o.elevation+o.height)]));
+    const items=isolate?.label==='Badrum'?graph.select(isolate).items:null;
+    const target=alone&&items&&layout(isolate,items).find(f=>f.item.number===selection?.component);
+    let corners=[...zones,...rooms].flatMap(o=>o.points.flatMap(p=>[project(p,o.elevation),project(p,o.elevation+o.height)]));
+    if(target){
+      const {x,y,item}=target;
+      const [radius,length,h]=({wc:[.24,.70,.85],basin:[.34,.50,1.04],shower:[.24,.32,2.14]})[item.fixture];
+      const low=item.fixture==='shower' ? .48 : item.fixture==='basin' ? .42 : 0;
+      corners=[x-radius,x+radius].flatMap(u=>[y,y+length].flatMap(v=>[low,h].map(z=>project([u,v],isolate.elevation+z))));
+    }
     const xs=corners.map(v=>v[0]),ys=corners.map(v=>v[1]);
     const L=Math.min(...xs),R=Math.max(...xs),T=Math.min(...ys),B=Math.max(...ys);
-    const s=Math.min((W-(W<640?34:116))/(R-L),(H-155)/(B-T))*zoom;
+    const s=Math.min((W-(compact||W<640?34:116))/(R-L),Math.max(1,H-(compact?20:155))/(B-T))*zoom;
     const point=(p,z)=>{
       const [x,y,d]=project(p,z);return [W/2+dx+(x-(L+R)/2)*s,H*.50+dy+(y-(T+B)/2)*s,d];
     };
@@ -99,7 +108,7 @@ export function createIfcScene(canvas,model,onPick,onHover,graph){
       ctx.restore();
     }
     if(isolate?.label==='Badrum'){
-      bathroom({ctx,room:isolate,items:graph.select(isolate).items,point,poly,faces,selection,hover,s,flat});
+      bathroom({ctx,room:isolate,items,target,point,poly,faces,selection,hover,s,flat});
       ctx.resetTransform();
       return;
     }
@@ -168,6 +177,7 @@ export function createIfcScene(canvas,model,onPick,onHover,graph){
   function reset(){zoom=1;dx=0;dy=0;yaw=isolate?.label==='Badrum'?Math.PI+.38:.30;pitch=isolate?.label==='Badrum' ? .59 : .87;schedule()}
   return {
     zoom:magnify,reset,
+    onlyFixture(value){alone=value;hover=null;reset()},
     select(face){selection=face;hover=null;schedule()},
     isolate(object){isolate=object;hover=null;reset()},
     mode(value){mode=value;hover=null;reset()},

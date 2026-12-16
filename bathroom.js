@@ -12,7 +12,7 @@ export function layout(room,items){
   }));
 }
 
-export function bathroom({ctx,room,items,point,poly,faces,selection,hover,s,flat}){
+export function bathroom({ctx,room,items,target,point,poly,faces,selection,hover,s,flat}){
   const z=room.elevation,project=([x,y,h])=>point([x,y],z+h);
   const at=(points,color,line,width=1,face)=>{
     const shape=poly(points.map(project));
@@ -23,21 +23,24 @@ export function bathroom({ctx,room,items,point,poly,faces,selection,hover,s,flat
   const xs=room.points.map(p=>p[0]),ys=room.points.map(p=>p[1]);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const floor=room.points.map(([x,y])=>[x,y,0]);
-  at(floor,'#cedfda','#567c76',1,{});
+  if(!target)at(floor,'#cedfda','#567c76',1,{});
   function line(a,b,color='#a6beb9',width=.7){
     const p=project(a),q=project(b);
     ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }
-  for(let x=x0+.3;x<x1;x+=.3)line([x,y0,0],[x,y1,0]);
-  for(let y=y0+.3;y<y1;y+=.3)line([x0,y,0],[x1,y,0]);
+  if(!target)for(let x=x0+.3;x<x1;x+=.3)line([x,y0,0],[x,y1,0]);
+  if(!target)for(let y=y0+.3;y<y1;y+=.3)line([x0,y,0],[x1,y,0]);
   // Cut away walls facing the camera, retaining their selectable outlines.
-  if(!flat)floor.forEach((p,i)=>{
+  if(!flat&&!target)floor.forEach((p,i)=>{
     const q=floor[(i+1)%floor.length],side=room.surfaces[i];
     const front=project(p)[0]>project(q)[0];
     const chosen=selection?.side===side||hover?.side===side;
     const h=front ? .07 : room.height,up=v=>[v[0],v[1],h];
-    if(side.virtual)return;
+    if(side.virtual){
+      if(chosen)line(p,q,'#ad4a00',4);
+      return;
+    }
     at([p,q,up(q),up(p)],chosen?'#f8d49f':front?'#9cbcb6':p[1]===q[1]?'#f6faf9':'#e0eeeb','#709c94',1.1,{side});
     if(front)return;
     for(let k=.3;k<h-.01;k+=.3)line([...p.slice(0,2),k],[...q.slice(0,2),k],'#c8dbd8');
@@ -47,12 +50,12 @@ export function bathroom({ctx,room,items,point,poly,faces,selection,hover,s,flat
       line([...xy,0],[...xy,h],'#c8dbd8');
     }
   });
-  const fixtures=layout(room,items);
+  const fixtures=target?[target]:layout(room,items);
   const depth=f=>project([f.x,f.y+.25,0])[2];
   fixtures.sort((a,b)=>depth(a)-depth(b));
   for(const {x,y,item} of fixtures){
     const face={component:item.number,name:item.name};
-    const active=selection?.component===item.number||hover?.component===item.number;
+    const active=!target&&(selection?.component===item.number||hover?.component===item.number);
     const edge=active?'#007965':'#567078',white=active?'#aaf4dd':'#fcfefe';
     const local=([u,v,h])=>[x+u,y+v,h];
     function ring([v,h,w,d,power=1]){
@@ -103,7 +106,7 @@ export function bathroom({ctx,room,items,point,poly,faces,selection,hover,s,flat
     }
     ctx.save();
     if(item.fixture==='wc'){
-      disk([.33,0,.225,.36],'#48696333',null);
+      if(!target)disk([.33,0,.225,.36],'#48696333',null);
       loft([[.305,0,.145,.245,.7],[.3,.04,.14,.24,.7],[.29,.21,.115,.20],[.375,.32,.178,.285],[.375,.405,.183,.29]]);
       disk([.422,.425,.18,.248],'#e3eaec');
       disk([.422,.45,.18,.248],white);
@@ -112,7 +115,7 @@ export function bathroom({ctx,room,items,point,poly,faces,selection,hover,s,flat
       loft([[.115,.39,.15,.087,.4],[.115,.78,.174,.095,.42],[.115,.81,.17,.092,.42]]);
       disk([.115,.814,.044,.026],'#adbec4');
     }else if(item.fixture==='basin'){
-      disk([.245,0,.31,.215],'#48696326',null);
+      if(!target)disk([.245,0,.31,.215],'#48696326',null);
       pipe([[0,.01,.49],[0,.25,.49],[0,.25,.72]],.055);
       loft([[.25,.64,.105,.10],[.24,.745,.264,.198,.8],[.235,.82,.285,.222,.63]]);
       disk([.27,.822,.23,.162],'#afc5cb');
@@ -121,8 +124,8 @@ export function bathroom({ctx,room,items,point,poly,faces,selection,hover,s,flat
       pipe([[0,.066,.83],[0,.066,.96],[0,.198,.96],[0,.198,.927]],.036);
       pipe([[0,.066,.975],[0,.14,.996]],.021);
     }else{
-      disk([.42,.005,.086,.086,.22],'#91a8aa');
-      for(let k=-2;k<=2;k++)line(local([-.058,.42+k*.025,.006]),local([.058,.42+k*.025,.006]),edge,1);
+      if(!target)disk([.42,.005,.086,.086,.22],'#91a8aa');
+      if(!target)for(let k=-2;k<=2;k++)line(local([-.058,.42+k*.025,.006]),local([.058,.42+k*.025,.006]),edge,1);
       pipe([[-.145,.09,1.05],[.145,.09,1.05]],.064);
       pipe([[0,.06,1.18],[0,.06,2.1]],.028);
       pipe([[0,.06,1.72],[0,.17,1.87],[0,.205,1.91]],.041);

@@ -68,3 +68,5 @@ Rummet visar fem beskrivningar, två planritningar och IFC-modellen. Komponenter
 ## Badrum i Hus H
 
 Välj ett badrum och **Isolera rum · visa inredning**, eller välj en VS-komponent direkt i sidopanelen. Klicka på WC, tvättställ eller duscharmatur för att följa kopplingen till VS-H-001, TR-04, sida 3. Placeringen är tolkad från A306-13. Ifö Sign är ett exempel. Mått, produktval och geometri är schematiska. Objekten finns i webbvisaren och JSON-LD-grafen. Originalfilen i IFC är oförändrad.
+
+I fokusvyn visas rummet eller lägenheten i en egen interaktiv 3D-vy. Klicka på en yta eller en modellerad komponent för att byta objekt. Använd **Isolera komponent** för att visa enbart vald WC, duscharmatur eller valt tvättställ. **Visa i rummet** återställer sammanhanget. Komponenter utan egen geometri visas med sitt rum.

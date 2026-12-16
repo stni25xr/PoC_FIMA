@@ -1,4 +1,4 @@
-import {renderFocus,resolveSelection} from './focus.js?v=bath8';
+import {renderFocus,resolveSelection} from './focus.js?v=focus9';
 import {loadHusH} from './ifc-data.js';
 import {createGIS,icon} from './gis.js?v=ac35f4e';
 import {readGraph} from './linked.js?v=bath8';
@@ -73,7 +73,8 @@ function focusView(){
  }
  crumbBuilding.href='#byggnad?plan='+face.object.props.Level;
  crumbSep.style.display='';
- crumbRoom.textContent=renderFocus(main,graph,face,catalogRooms,showDoc,q);
+ scene=renderFocus(main,graph,face,catalogRooms,showDoc,q,husModel);
+ crumbRoom.textContent=scene.title;
 }
 function mapView(){scene=createGIS(main)}
 function searchView(){
