@@ -101,7 +101,7 @@ export function createIfcScene(canvas,model,onPick,onHover,graph,{compact=false}
       }
       orderSides(edges).forEach(paint);tops.forEach(paint);
     }
-    if(!flat){
+    if(!flat&&!target){
       ctx.save();ctx.shadowBlur=15;ctx.shadowOffsetY=9;ctx.shadowOffsetX=4;ctx.shadowColor='#23464244';
       ctx.fillStyle='#809c96';
       for(const o of (zones.length?zones:rooms))ctx.fill(poly(o.points.map(p=>point(p,o.elevation))));

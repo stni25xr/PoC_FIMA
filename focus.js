@@ -1,4 +1,4 @@
-import {createIfcScene} from './ifc-render.js?v=focus9';
+import {createIfcScene} from './ifc-render.js?v=focus10';
 import {icon} from './gis.js';
 import {roomDocuments} from './archive.js';
 

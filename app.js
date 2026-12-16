@@ -1,4 +1,4 @@
-import {renderFocus,resolveSelection} from './focus.js?v=focus9';
+import {renderFocus,resolveSelection} from './focus.js?v=focus10';
 import {loadHusH} from './ifc-data.js';
 import {createGIS,icon} from './gis.js?v=ac35f4e';
 import {readGraph} from './linked.js?v=bath8';
