@@ -5694,6 +5694,33 @@
       "@type": "fima:Component",
       "number": "H-P1-L01-R05-VS01",
       "name": "Tvättställ",
+      "fixture": "basin",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P1-L01-R05-VS02",
+      "@type": "fima:Component",
+      "number": "H-P1-L01-R05-VS02",
+      "name": "WC · Ifö Sign",
+      "fixture": "wc",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P1-L01-R05-VS03",
+      "@type": "fima:Component",
+      "number": "H-P1-L01-R05-VS03",
+      "name": "Duscharmatur",
+      "fixture": "shower",
       "discipline": "VS",
       "fictional": true,
       "describedBy": [
@@ -5706,6 +5733,33 @@
       "@type": "fima:Component",
       "number": "H-P1-L02-R05-VS01",
       "name": "Tvättställ",
+      "fixture": "basin",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P1-L02-R05-VS02",
+      "@type": "fima:Component",
+      "number": "H-P1-L02-R05-VS02",
+      "name": "WC · Ifö Sign",
+      "fixture": "wc",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P1-L02-R05-VS03",
+      "@type": "fima:Component",
+      "number": "H-P1-L02-R05-VS03",
+      "name": "Duscharmatur",
+      "fixture": "shower",
       "discipline": "VS",
       "fictional": true,
       "describedBy": [
@@ -5718,6 +5772,33 @@
       "@type": "fima:Component",
       "number": "H-P1-L03-R06-VS01",
       "name": "Tvättställ",
+      "fixture": "basin",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P1-L03-R06-VS02",
+      "@type": "fima:Component",
+      "number": "H-P1-L03-R06-VS02",
+      "name": "WC · Ifö Sign",
+      "fixture": "wc",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P1-L03-R06-VS03",
+      "@type": "fima:Component",
+      "number": "H-P1-L03-R06-VS03",
+      "name": "Duscharmatur",
+      "fixture": "shower",
       "discipline": "VS",
       "fictional": true,
       "describedBy": [
@@ -5730,6 +5811,33 @@
       "@type": "fima:Component",
       "number": "H-P2-L01-R06-VS01",
       "name": "Tvättställ",
+      "fixture": "basin",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P2-L01-R06-VS02",
+      "@type": "fima:Component",
+      "number": "H-P2-L01-R06-VS02",
+      "name": "WC · Ifö Sign",
+      "fixture": "wc",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P2-L01-R06-VS03",
+      "@type": "fima:Component",
+      "number": "H-P2-L01-R06-VS03",
+      "name": "Duscharmatur",
+      "fixture": "shower",
       "discipline": "VS",
       "fictional": true,
       "describedBy": [
@@ -5742,6 +5850,33 @@
       "@type": "fima:Component",
       "number": "H-P2-L02-R06-VS01",
       "name": "Tvättställ",
+      "fixture": "basin",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P2-L02-R06-VS02",
+      "@type": "fima:Component",
+      "number": "H-P2-L02-R06-VS02",
+      "name": "WC · Ifö Sign",
+      "fixture": "wc",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P2-L02-R06-VS03",
+      "@type": "fima:Component",
+      "number": "H-P2-L02-R06-VS03",
+      "name": "Duscharmatur",
+      "fixture": "shower",
       "discipline": "VS",
       "fictional": true,
       "describedBy": [
@@ -5754,6 +5889,33 @@
       "@type": "fima:Component",
       "number": "H-P2-L03-R06-VS01",
       "name": "Tvättställ",
+      "fixture": "basin",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P2-L03-R06-VS02",
+      "@type": "fima:Component",
+      "number": "H-P2-L03-R06-VS02",
+      "name": "WC · Ifö Sign",
+      "fixture": "wc",
+      "discipline": "VS",
+      "fictional": true,
+      "describedBy": [
+        "https://example.org/fima/hus-h/sheet/VS-H-001/TR-04"
+      ],
+      "description": "WC; tvättställ; dusch; golvbrunn; KV/VV"
+    },
+    {
+      "@id": "https://example.org/fima/hus-h/item/H-P2-L03-R06-VS03",
+      "@type": "fima:Component",
+      "number": "H-P2-L03-R06-VS03",
+      "name": "Duscharmatur",
+      "fixture": "shower",
       "discipline": "VS",
       "fictional": true,
       "describedBy": [
@@ -6524,7 +6686,9 @@
       ],
       "elements": [
         "https://example.org/fima/hus-h/item/H-P1-L01-R05-E01",
-        "https://example.org/fima/hus-h/item/H-P1-L01-R05-VS01"
+        "https://example.org/fima/hus-h/item/H-P1-L01-R05-VS01",
+        "https://example.org/fima/hus-h/item/H-P1-L01-R05-VS02",
+        "https://example.org/fima/hus-h/item/H-P1-L01-R05-VS03"
       ],
       "boundaries": [
         "https://example.org/fima/hus-h/side/2IjY6vWG5Uv8VvKHEiSac2",
@@ -6700,7 +6864,9 @@
       ],
       "elements": [
         "https://example.org/fima/hus-h/item/H-P1-L02-R05-E01",
-        "https://example.org/fima/hus-h/item/H-P1-L02-R05-VS01"
+        "https://example.org/fima/hus-h/item/H-P1-L02-R05-VS01",
+        "https://example.org/fima/hus-h/item/H-P1-L02-R05-VS02",
+        "https://example.org/fima/hus-h/item/H-P1-L02-R05-VS03"
       ],
       "boundaries": [
         "https://example.org/fima/hus-h/side/2QrB3HG9POAwY674XwKX_W",
@@ -6914,7 +7080,9 @@
       ],
       "elements": [
         "https://example.org/fima/hus-h/item/H-P1-L03-R06-E01",
-        "https://example.org/fima/hus-h/item/H-P1-L03-R06-VS01"
+        "https://example.org/fima/hus-h/item/H-P1-L03-R06-VS01",
+        "https://example.org/fima/hus-h/item/H-P1-L03-R06-VS02",
+        "https://example.org/fima/hus-h/item/H-P1-L03-R06-VS03"
       ],
       "boundaries": [
         "https://example.org/fima/hus-h/side/2AC4dL$9LHoh4wj__UvMHR",
@@ -7126,7 +7294,9 @@
       ],
       "elements": [
         "https://example.org/fima/hus-h/item/H-P2-L01-R06-E01",
-        "https://example.org/fima/hus-h/item/H-P2-L01-R06-VS01"
+        "https://example.org/fima/hus-h/item/H-P2-L01-R06-VS01",
+        "https://example.org/fima/hus-h/item/H-P2-L01-R06-VS02",
+        "https://example.org/fima/hus-h/item/H-P2-L01-R06-VS03"
       ],
       "boundaries": [
         "https://example.org/fima/hus-h/side/3dOPCNvfjM3BeJ2M5SAcJt",
@@ -7332,7 +7502,9 @@
       ],
       "elements": [
         "https://example.org/fima/hus-h/item/H-P2-L02-R06-E01",
-        "https://example.org/fima/hus-h/item/H-P2-L02-R06-VS01"
+        "https://example.org/fima/hus-h/item/H-P2-L02-R06-VS01",
+        "https://example.org/fima/hus-h/item/H-P2-L02-R06-VS02",
+        "https://example.org/fima/hus-h/item/H-P2-L02-R06-VS03"
       ],
       "boundaries": [
         "https://example.org/fima/hus-h/side/1HUg3UnIbUABWhwOK44sMY",
@@ -7543,7 +7715,9 @@
       ],
       "elements": [
         "https://example.org/fima/hus-h/item/H-P2-L03-R06-E01",
-        "https://example.org/fima/hus-h/item/H-P2-L03-R06-VS01"
+        "https://example.org/fima/hus-h/item/H-P2-L03-R06-VS01",
+        "https://example.org/fima/hus-h/item/H-P2-L03-R06-VS02",
+        "https://example.org/fima/hus-h/item/H-P2-L03-R06-VS03"
       ],
       "boundaries": [
         "https://example.org/fima/hus-h/side/1XZjoJxPrNnxmY6MxQxhHC",

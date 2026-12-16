@@ -1,11 +1,11 @@
-import {renderFocus,resolveSelection} from './focus.js';
+import {renderFocus,resolveSelection} from './focus.js?v=bath8';
 import {loadHusH} from './ifc-data.js';
 import {createGIS,icon} from './gis.js?v=ac35f4e';
-import {readGraph} from './linked.js?v=hus7';
+import {readGraph} from './linked.js?v=bath8';
 import {archiveView} from './archive.js';
 import {showSpec} from './knowledge.js?v=groups1';
 import {showSheet} from './sheet.js?v=ac35f4e';
-import {husViewer} from './ifc-viewer.js?v=hus7';
+import {husViewer} from './ifc-viewer.js?v=bath8';
 const {graph,catalogRooms,documents}=await readGraph().catch(error=>{
  document.querySelector('#content').textContent='Rumsregistret kunde inte öppnas. Ladda om sidan eller starta via webbservern.';
  throw error;

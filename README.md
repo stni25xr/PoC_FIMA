@@ -64,3 +64,7 @@ Kör `python3 scripts/hus.py` med Node 24 och PyMuPDF för att läsa de fem fikt
 Välj ett rum, en lägenhet, en rumsyta eller en komponent i Hus H och klicka på **Öppna fokusvy**. **Visa i modellen** återgår till det valda objektet i samma flik. Länken till fokusvyn kan delas.
 
 Rummet visar fem beskrivningar, två planritningar och IFC-modellen. Komponenter och luftflöden visar sitt källavsnitt. Tolkade väggytor visar rumsbeskrivning och IFC, virtuella gränser endast IFC. Tekniska exempel från PDF är fiktiva.
+
+## Badrum i Hus H
+
+Välj ett badrum och **Isolera rum · visa inredning**, eller välj en VS-komponent direkt i sidopanelen. Klicka på WC, tvättställ eller duscharmatur för att följa kopplingen till VS-H-001, TR-04, sida 3. Placeringen är tolkad från A306-13. Ifö Sign är ett exempel. Mått, produktval och geometri är schematiska. Objekten finns i webbvisaren och JSON-LD-grafen. Originalfilen i IFC är oförändrad.

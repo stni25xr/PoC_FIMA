@@ -33,7 +33,7 @@ export function focusData(graph,face){
     docs:[graph.model,...(current?[spec(current)]:[])]};
   if(component)return {...info,title:item.name,code:item.number,about:item['@type']==='fima:AirFlow'?'Om luftflödet':'Om komponenten',
     facts:[['Rum',o.label+' '+o.code.slice(-3)],['Disciplin',item.discipline],['Typrum',r.roomType],['Underlag','Fiktivt exempel']],
-    tech:[['Beskrivning',item.description,current.doc.number],['Källavsnitt',current.doc.shortTitle,'Sida '+current.sheet.page]],
+    tech:[...(item.fixture?[['3D-modell','Schematisk placering enligt A306-13. Produktval och mått är exempel.','Demo']]:[]),['Beskrivning',item.description,current.doc.number],['Källavsnitt',current.doc.shortTitle,'Sida '+current.sheet.page]],
     docs:[spec(current)]};
   const docs=[graph.model,...plans,...links.map(spec)];
   if(o.zone)return {...info,title:'Lägenhet',code:o.code,about:'Om lägenheten',guid:o.guid,docs,

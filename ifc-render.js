@@ -1,3 +1,4 @@
+import {bathroom} from './bathroom.js';
 import {sides} from './ifc-data.js';
 
 // Orthographic projection. The storey is drawn independently. Top faces
@@ -26,7 +27,7 @@ const palette=[
   ['#adcce3','#84aecb','#6286a6','#435f78'],
   ['#e8c99a','#d2aa78','#b18356','#825f39']
 ];
-export function createIfcScene(canvas,model,onPick,onHover){
+export function createIfcScene(canvas,model,onPick,onHover,graph){
   const ctx=canvas.getContext('2d');
   const tones=new Map(model.zones.map((zone,i)=>[zone.code,palette[i%3]]));
   let selection=null,hover=null,mode='3d',isolate=null,drag=null,faces=[],pending=0;
@@ -97,6 +98,11 @@ export function createIfcScene(canvas,model,onPick,onHover){
       for(const o of (zones.length?zones:rooms))ctx.fill(poly(o.points.map(p=>point(p,o.elevation))));
       ctx.restore();
     }
+    if(isolate?.label==='Badrum'){
+      bathroom({ctx,room:isolate,items:graph.select(isolate).items,point,poly,faces,selection,hover,s,flat});
+      ctx.resetTransform();
+      return;
+    }
     layer(zones);layer(rooms);
     if(selection?.side){
       const {object:o,side}=selection,z=o.elevation+o.height;
@@ -159,7 +165,7 @@ export function createIfcScene(canvas,model,onPick,onHover){
   }
   canvas.onwheel=e=>{e.preventDefault();magnify(e.deltaY>0?.89:1.1236,e.offsetX-canvas.clientWidth/2,e.offsetY-canvas.clientHeight/2)};
   const resize=new ResizeObserver(schedule);resize.observe(canvas);draw();
-  function reset(){zoom=1;dx=0;dy=0;yaw=.30;pitch=.87;schedule()}
+  function reset(){zoom=1;dx=0;dy=0;yaw=isolate?.label==='Badrum'?Math.PI+.38:.30;pitch=isolate?.label==='Badrum' ? .59 : .87;schedule()}
   return {
     zoom:magnify,reset,
     select(face){selection=face;hover=null;schedule()},

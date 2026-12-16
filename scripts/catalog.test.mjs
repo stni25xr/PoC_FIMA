@@ -78,7 +78,7 @@ test('Hus H resolves room, component, side and building pages through JSON-LD',(
   assert.equal([...graph.spaces.values()].filter(r=>r.heightInModelMm!==r.heightInSpecMm).length,0);
   for(const o of model.spaces){
     const {items,links}=graph.select(o);
-    assert.equal(items.length,['Hall','Klädkammare'].includes(o.label)?2:3);
+    assert.equal(items.length,o.label==='Badrum'?5:['Hall','Klädkammare'].includes(o.label)?2:3);
     assert.deepEqual(links.map(l=>l.sheet.page),[{Vardagsrum:3,Sovrum:3,Kök:4,Badrum:4,Hall:5,Klädkammare:5}[o.label],3,3,3,2]);
     for(const e of items){
       const chosen=graph.select(o,null,e.number);
@@ -145,4 +145,25 @@ test('Focus links preserve object identity and restrict evidence to the selected
       assert.equal(f.docs.length,side.virtual?1:2);
     }
   }
+});
+
+test('All six bathrooms mirror three distinct VS fixtures from the entrance',async()=>{
+  const {layout}=await import('../bathroom.js');
+  const rooms=model.spaces.filter(o=>o.label==='Badrum');
+  assert.equal(rooms.length,6);
+  const ids=new Set();
+  for(const room of rooms){
+    const fixtures=layout(room,graph.select(room).items);
+    assert.deepEqual(fixtures.map(f=>f.item.name),['Tvättställ','WC · Ifö Sign','Duscharmatur']);
+    const xs=room.points.map(p=>p[0]);
+    for(const {item,x} of fixtures){
+      ids.add(item.number);
+      assert.ok(x>Math.min(...xs)+.3&&x<Math.max(...xs)-.3);
+      assert.equal(graph.select(room,null,item.number).current.doc.number,'VS-H-001');
+    }
+    const sign=room.apartment.endsWith('L01')?1:-1;
+    assert.ok((fixtures[2].x-fixtures[1].x)*sign>.7);
+    assert.ok((fixtures[1].x-fixtures[0].x)*sign>.6);
+  }
+  assert.equal(ids.size,18);
 });

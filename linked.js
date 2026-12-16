@@ -30,6 +30,6 @@ export async function readGraph() {
   const response = await fetch('./data/demo/rooms.jsonld?v=hus7');
   if (!response.ok) throw Error('Kunde inte läsa rumsregistret');
   const model=await loadHusH().catch(err=>{console.warn('IFC saknas i rumsfiltret',err);return null});
-  const extra=await fetch('./data/hus-h/graph.jsonld');
+  const extra=await fetch('./data/hus-h/graph.jsonld?v=bath8');
   return indexGraph([...(await response.json())['@graph'],...(await extra.json())['@graph']],model);
 }

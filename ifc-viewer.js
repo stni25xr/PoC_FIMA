@@ -1,8 +1,8 @@
-import {selectionParams,resolveSelection} from './focus.js';
+import {selectionParams,resolveSelection} from './focus.js?v=bath8';
 import {graphPanel} from './knowledge.js?v=groups1';
 import {icon} from './gis.js';
 import {loadHusH,ifcUrl} from './ifc-data.js';
-import {createIfcScene} from './ifc-render.js';
+import {createIfcScene} from './ifc-render.js?v=bath8';
 
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const unit=(v,u)=>v==null?'Saknas':v.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+u;
@@ -28,11 +28,12 @@ function inspector({object:o,side,component},isolate,graph){
   return `<button class="ifc-back">‹ &nbsp; Till rumslistan</button>
     <div class="ifc-code">${esc(o.floor)} · ${esc(o.code)}</div><h2>${esc(o.label)}</h2>
     <a class="focus-open" href="#fokus?${esc(selectionParams({object:o,side,component},!!isolate).toString())}">${icon('files',17)} Öppna fokusvy</a>
-    <button class="ifc-focus">${icon(isolate?'layers':'center',17)} ${isolate?'Visa hela planet':o.zone?'Isolera lägenhet':'Isolera rum'}</button>
+    <button class="ifc-focus">${icon(isolate?'layers':'center',17)} ${isolate?'Visa hela planet':o.zone?'Isolera lägenhet':o.label==='Badrum'?'Isolera rum · visa inredning':'Isolera rum'}</button>
     ${side?`<section class="ifc-face"><strong>Sidoyta ${side.index+1} · ${o.zone?'Lägenhetsgräns':side.virtual?'Virtuell gräns':'Tolkad väggyta'}</strong>
       ${rows([['Längd',unit(side.length,'m')],['Höjd',unit(o.height,'m')],['Yta',unit(side.area,'m²')]])}
       <small>${side.guid?`${esc(side.code)} · IfcBuildingElementProxy<br>GlobalId <b>${esc(side.guid)}</b>`:'Beräknad från lägenhetens profil.'}</small></section>`:''}
     ${!o.zone?`<label class="surface-select">Välj rumsgräns<select id="choose-side"><option value="">Hela rummet</option>${o.surfaces.map(s=>`<option value="${s.index}" ${side===s?'selected':''}>${s.code.slice(-3)} · ${s.virtual?'Virtuell':'Väggyta'} · ${unit(s.area,'m²')}</option>`).join('')}</select></label>`:''}
+    ${o.label==='Badrum'?'<p class="ifc-caution">Inredning enligt A306-13. Ifö Sign och måtten är exempel. Välj en VS-komponent för att se den i rummet.</p>':''}
     ${graphPanel(graph,o,side,component)}
     <h3>Objektdata</h3>
     ${rows([...summary,['Ritningsarea',unit(o.props.DeclaredArea_m2??o.props.DeclaredApartmentArea_m2,'m²')],['IFC-klass',o.ifcClass],['STEP-ID',o.id],['GlobalId',o.guid]])}
@@ -70,6 +71,10 @@ export function husViewer(main,params,graph,showDoc){
       else openGroups.delete(group.dataset.group);
     }
     if(!selection&&face)scroll=nav.scrollTop;
+    if(face?.component && isolate!==face.object && graph.select(face.object,null,face.component).item?.fixture){
+      isolate=face.object;
+      scene.isolate(isolate);
+    }
     selection=face;
     scene.select(face);
     tip.hidden=true;
@@ -95,13 +100,13 @@ export function husViewer(main,params,graph,showDoc){
     $('.ifc-focus').onclick=()=>{
       isolate=isolate?null:face.object;
       scene.isolate(isolate);
-      pick(face);
+      pick(!isolate&&face.component?{object:face.object}:face);
     };
   }
   function hover(face,e){
     tip.hidden=!face||e.pointerType==='touch';
     if(tip.hidden)return;
-    tip.textContent=face.object.code+' · '+face.object.label+(face.side?' · Sidoyta '+(face.side.index+1):'');
+    tip.textContent=face.object.code+' · '+face.object.label+(face.component?' · '+face.name:'')+(face.side?' · Sidoyta '+(face.side.index+1):'');
     tip.style.left=Math.max(2,Math.min(e.offsetX+12,canvas.clientWidth-tip.offsetWidth-5))+'px';
     tip.style.top=Math.max(4,e.offsetY-tip.offsetHeight-10)+'px';
   }
@@ -115,7 +120,7 @@ export function husViewer(main,params,graph,showDoc){
     $('#current-floor').textContent=model.floor;
     $('#floor-picker').innerHTML=house.floors.map(f=>`<a href="#byggnad?plan=${f.floor.split(' ')[1]}" aria-current="${f===model?'page':'false'}">${esc(f.floor)} <small>${f.spaces.length} rum</small></a>`).join('');
     list.innerHTML=tree(model);
-    scene=createIfcScene(canvas,model,pick,hover);
+    scene=createIfcScene(canvas,model,pick,hover,graph);
 
     if(initial){
       if(params.has('isolera')){isolate=initial;scene.isolate(initial)}

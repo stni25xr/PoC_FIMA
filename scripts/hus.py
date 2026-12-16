@@ -97,6 +97,14 @@ for tag,title,discipline,short in docs:
      num=side['index']+1
      links[code]['boundaries'].append(add('side/'+side['guid'],'fima:RoomBoundary',number=str(num),name=side['code'],globalId=side['guid'],virtual=side['virtual'],lengthM=side['length'],heightMm=round(1000*r['height']),areaM2=side['area'],source=[src['@id']],describedBy=[] if side['virtual'] else [sheet]))
    elif items[tag][n]:
+    if label=='Badrum' and tag=='VS-H-001':
+     # A306-13 shows the basin nearest the entrance, then WC and shower.
+     for index,(fixture,name) in enumerate([('basin','Tvättställ'),('wc','WC · Ifö Sign'),('shower','Duscharmatur')],1):
+      ident=code+'-VS0'+str(index)
+      resource=add('item/'+ident,'fima:Component',number=ident,name=name,fixture=fixture,
+       discipline=discipline,fictional=True,describedBy=[sheet],description=rows[1])
+      links[code]['elements'].append(resource)
+     continue
     ident=code+'-'+tag.split('-')[0]+'01'
     name=items[tag][n]
     kind='fima:AirFlow' if name in ['Tilluft','Frånluft','Överluft','Överluft'] else 'fima:Component'
