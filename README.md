@@ -1,10 +1,10 @@
-# FIMA – Fastighetsinformation
+# FIMAC – Fastighetsinformation
 
 Klickbar svensk prototyp för förvaltare. Startsidan visar 3D-kartan med Öxnebacka äldreboende i Öxnehaga, Jönköping. Välj **Öppna 3D-modell** för att utforska Hus H som separat IFC-exempel.
 
 ## Starta
 
-Kör `python3 -m http.server 8000` i projektmappen. Öppna [FIMA](http://localhost:8000) i webbläsaren. I Windows går det även att använda `py -m http.server 8000`. Den lokala kartan och dokumenten kräver inga API-nycklar. ArcGIS är en separat valbar vy som kräver internet.
+Kör `python3 -m http.server 8000` i projektmappen. Öppna [FIMAC](http://localhost:8000) i webbläsaren. I Windows går det även att använda `py -m http.server 8000`. Den lokala kartan och dokumenten kräver inga API-nycklar. ArcGIS är en separat valbar vy som kräver internet.
 
 ## Prova
 
@@ -13,7 +13,7 @@ Kör `python3 -m http.server 8000` i projektmappen. Öppna [FIMA](http://localho
 3. Välj **Visa rumsurval i arkivet**. Öppna IFC-raden och gå tillbaka till samma rum med **Öppna i Utforska byggnaden**.
 4. Välj **Dokument och Ritningar** och sök på Kolla för att granska de tre separata relationshandlingarna.
 5. Sök på JPET i arkivet. Exempelfilen är dokument 7.1, administrativa föreskrifter för BIM-konsultation i projekt TC26_00X. Den saknar koppling till Hus H.
-6. Välj **Guide** i sidhuvudet. Spelaren visar 21 avsnitt från [NCC Field](https://guides.ncc.com/5634.guide). Filmerna spelas från den externa källan och kräver internet. FIMA är en fristående prototyp.
+6. Välj **Guide** i sidhuvudet. Spelaren visar 21 avsnitt från [NCC Field](https://guides.ncc.com/5634.guide). Filmerna spelas från den externa källan och kräver internet. FIMAC är en fristående prototyp.
 
 ## Källor och avgränsning
 
@@ -55,7 +55,7 @@ Uppgifter om innehåll, ritningsnummer, skala och datum kommer från ritningshuv
 
 Välj ett rum, en sidoyta eller en fiktiv komponent i rumspanelen. Rummets fyra typrumsavsnitt, husets gemensamma byggbeskrivning, IFC-modellen och de två planritningarna ingår i rumsurvalet. Övriga elva referenser visas separat. Siffran 13 gäller hela samlingen originalritningar. Boxarnas fyllning har 70 procent opacitet.
 
-[Grafen](data/hus-h/graph.jsonld) använder BOT för byggnad, plan, zoner, rum och komponenter. [Ontologin](data/hus-h/ontology.ttl) definierar FIMA:s tillägg. Varje rum kopplas via IFC GlobalId till en resurs med sidreferenser. Komponenterna är fiktiva och har lokala ID:n. Väggtexterna gäller rummets ytskikt. Varje sidoyta har ett eget GlobalId i IFC-filen.
+[Grafen](data/hus-h/graph.jsonld) använder BOT för byggnad, plan, zoner, rum och komponenter. [Ontologin](data/hus-h/ontology.ttl) definierar FIMAC:s tillägg. Varje rum kopplas via IFC GlobalId till en resurs med sidreferenser. Komponenterna är fiktiva och har lokala ID:n. Väggtexterna gäller rummets ytskikt. Varje sidoyta har ett eget GlobalId i IFC-filen.
 
 Kör `python3 scripts/hus.py` med Node 24 och PyMuPDF för att läsa de fem fiktiva PDF-handlingarna för Hus H, revision 00, och uppdatera grafen. PDF-filerna förblir oförändrade. Skriptet kontrollerar rummen och sidoytorna mot FIMA_Rum.csv och FIMA_Vaggytor.csv. TR-01 till TR-05 gäller för 30 rum. De fyra klädkamrarna saknar eget typrum. TR-06 Förråd visas därför som ett förslag med provisionalType=true. Badrummen har höjden 2 400 mm och övriga rum 2 700 mm.
 
