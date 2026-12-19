@@ -26,7 +26,7 @@ function launch(){
       <p class="source-note">Filmer från <a href="${original}" rel="noopener noreferrer">NCC Field · StreamBIM</a>. Vissa funktioner finns bara i StreamBIM.</p>
      </section>
    </div>
-   <div class="quick-start"><strong>I FIMAC</strong> Klicka på ett rum eller en sidoyta i Hus H. Välj Isolera rum för att se alla sidor. <a href="#byggnad">Utforska byggnaden</a></div>`;
+   <div class="quick-start"><strong>I FIMAX</strong> Klicka på ett rum eller en sidoyta i Hus H. Välj Isolera rum för att se alla sidor. <a href="#byggnad">Utforska byggnaden</a></div>`;
   modal.querySelector('.icon-btn').onclick=()=>modal.close();
   modal.querySelector('.quick-start a').onclick=()=>modal.close();
   const tabs=modal.querySelector('nav'),player=modal.querySelector('video'),offline=modal.querySelector('.offline');

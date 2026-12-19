@@ -42,8 +42,8 @@ def register(name):
   by_guid={row['IFCGUID']:row for row in rows}
   assert len(rows)==len(by_guid)
   return by_guid
-rr=register('FIMA_Rum.csv')
-ss=register('FIMA_Vaggytor.csv')
+rr=register('FIMAX_Rum.csv')
+ss=register('FIMAX_Vaggytor.csv')
 assert len(rr)==len(rooms)==34 and len(ss)==sum(len(r['sides']) for r in rooms)==258
 for r in rooms:
  row=rr[r['guid']]

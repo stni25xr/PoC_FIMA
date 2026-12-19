@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-<https://example.org/fima/terms/> a owl:Ontology ; rdfs:label "FIMAC för Hus H"@sv .
+<https://example.org/fima/terms/> a owl:Ontology ; rdfs:label "FIMAX för Hus H"@sv .
 fima:RoomBoundary a owl:Class ; rdfs:label "Rumsgräns i IFC"@sv .
 fima:Sheet a owl:Class ; rdfs:label "Beskrivningsblad"@sv .
 fima:Component a owl:Class ; rdfs:subClassOf bot:Element ; rdfs:label "Rumskomponent"@sv .

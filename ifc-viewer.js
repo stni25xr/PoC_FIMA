@@ -18,8 +18,8 @@ function tree(model){
     </details>`).join('')}
     <div class="model-files">
       <a href="${ifcUrl}" download>${icon('cube',17)} Ladda ner IFC · Hus H</a>
-      <a href="./data/ifc/FIMA_Rum.csv" download>Rum · CSV</a>
-      <a href="./data/ifc/FIMA_Vaggytor.csv" download>Väggytor · CSV</a>
+      <a href="./data/ifc/FIMAX_Rum.csv" download>Rum · CSV</a>
+      <a href="./data/ifc/FIMAX_Vaggytor.csv" download>Väggytor · CSV</a>
       <a href="#ritningar">${icon('files',17)} Dokument och Ritningar</a>
     </div>`;
 }

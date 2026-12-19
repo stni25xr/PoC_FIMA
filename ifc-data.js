@@ -1,6 +1,6 @@
 // STEP reader for this IFC4 export. Convert millimetres to metres.
 // Scope: closed polyline profiles, identity placements and vertical extrusions.
-export const ifcUrl='./data/ifc/FIMA_Hus_H.ifc';
+export const ifcUrl='./data/ifc/FIMAX_Hus_H.ifc';
 
 function splitArgs(s) {
   const values=[];
@@ -76,7 +76,7 @@ export function parseHusH(source){
     return {guid:literal(a[0]),floor,elevation,zones,spaces:zones.flatMap(z=>z.spaces)};
   });
   const spaces=floors.flatMap(f=>f.spaces),zones=floors.flatMap(f=>f.zones);
-  const proxies=new Map(all('IFCBUILDINGELEMENTPROXY').map(({id,args:a})=>[literal(a[2]),{id,guid:literal(a[0]),props:properties.get(id).FIMA_Surface}]));
+  const proxies=new Map(all('IFCBUILDINGELEMENTPROXY').map(({id,args:a})=>[literal(a[2]),{id,guid:literal(a[0]),props:properties.get(id).FIMAX_Surface ?? properties.get(id).FIMA_Surface}]));
   for(const room of spaces)room.surfaces=sides(room).map(s=>{
     const code=room.code+'-Y'+String(s.index+1).padStart(2,'0');
     const {guid,id,props:p}=proxies.get(code);
